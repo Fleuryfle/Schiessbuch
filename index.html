@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Schießbuch Luftgewehr 10m</title>
+<link id="manifest-link" rel="manifest">
+<style>
+/* ============ Sternenloge: Space-Navy + Champagner-Gold ============ */
+:root{
+  --bg:#05070f; --panel:rgba(14,18,34,.78); --panel2:rgba(24,29,52,.9);
+  --gold:#e6c473; --gold-bright:#f8e7ae; --gold-deep:#9a7f3f;
+  --text:#ece7da; --muted:#8d93b8;
+  --danger:#e06c6c; --ok:#7fd8a0;
+  --hair:rgba(230,196,115,.26); --hair-strong:rgba(230,196,115,.55);
+  --nav-h:62px; --opp:#e6c473;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
+  line-height:1.5; min-height:100vh;
+}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(620px 420px at 12% 18%, rgba(90,110,255,.10), transparent 62%),
+    radial-gradient(720px 520px at 88% 6%, rgba(150,95,255,.09), transparent 62%),
+    radial-gradient(980px 620px at 50% 112%, rgba(226,178,80,.08), transparent 62%);}
+#bg-stars{position:fixed; inset:0; width:100%; height:100%; z-index:-2;}
+header{position:sticky; top:0; z-index:20; background:rgba(5,7,15,.72); backdrop-filter:blur(10px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top));}
+header::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--hair-strong) 30%, var(--hair-strong) 70%, transparent);}
+header h1{font-size:15px; margin:0; letter-spacing:.22em; text-transform:uppercase; font-weight:600;
+  display:flex; align-items:center; gap:10px;}
+header h1 .emblem{color:var(--gold); flex:none; filter:drop-shadow(0 0 6px rgba(230,196,115,.5));}
+header h1 b{font-weight:800;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.icon-btn{background:none; border:none; color:var(--muted); cursor:pointer;
+  width:48px; height:48px; display:flex; align-items:center; justify-content:center;}
+.icon-btn:active{color:var(--gold);}
+main{max-width:780px; margin:0 auto; padding:16px; position:relative;}
+.tab{display:none;}
+.tab.active{display:block; animation:fade .25s ease;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+nav.bottom{position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex;
+  background:rgba(8,11,22,.82); backdrop-filter:blur(12px);
+  border-top:1px solid var(--hair); padding-bottom:env(safe-area-inset-bottom);}
+nav.bottom::before{content:""; position:absolute; top:-1px; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(230,196,115,.5) 50%, transparent);}
+nav.bottom button{flex:1; min-height:var(--nav-h); background:none; border:none; color:var(--muted);
+  font-size:9px; letter-spacing:.14em; text-transform:uppercase; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-family:inherit;
+  position:relative; transition:color .15s;}
+nav.bottom button svg{width:21px; height:21px; transition:filter .15s, transform .15s;}
+nav.bottom button.active{color:var(--gold-bright);}
+nav.bottom button.active svg{filter:drop-shadow(0 0 7px rgba(230,196,115,.65)); transform:translateY(-1px);}
+nav.bottom button.active::before{content:""; position:absolute; top:0; width:26px; height:2px; background:var(--gold);}
+.card{position:relative; background:var(--panel); backdrop-filter:blur(6px);
+  border:1px solid var(--hair); padding:16px; margin-bottom:14px;}
+.card::before{content:""; position:absolute; top:-1px; left:-1px; width:14px; height:14px;
+  border-top:2px solid var(--gold); border-left:2px solid var(--gold);}
+.card::after{content:""; position:absolute; bottom:-1px; right:-1px; width:14px; height:14px;
+  border-bottom:2px solid var(--gold); border-right:2px solid var(--gold);}
+.card h2{font-size:12px; margin:0 0 12px; color:var(--gold); text-transform:uppercase;
+  letter-spacing:.28em; font-weight:600;}
+.muted{color:var(--muted); font-size:13px;}
+.gold-text{background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.btn{display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px;
+  padding:0 18px; border:none; font-family:inherit; font-size:14px; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  background:linear-gradient(135deg,#f3dfa0,#d9b45c 45%,#a9832f); color:#1a1408;
+  width:100%; margin-top:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 20px -8px rgba(212,175,55,.55);
+  clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition:transform .1s, filter .15s;}
+.btn:active{transform:scale(.985); filter:brightness(.9);}
+.btn.secondary{background:rgba(24,29,52,.55); color:var(--gold-bright);
+  border:1px solid var(--hair-strong); box-shadow:none;}
+.btn.danger{background:transparent; color:var(--danger); border:1px solid rgba(224,108,108,.5); box-shadow:none;}
+.btn.small{width:auto; min-height:44px; font-size:12px; padding:0 14px; margin:4px 6px 0 0;}
+label.field{display:block; margin:12px 0 4px; font-size:11px; color:var(--gold);
+  text-transform:uppercase; letter-spacing:.2em;}
+input,select,textarea{width:100%; min-height:48px; background:rgba(10,13,26,.8); color:var(--text);
+  border:1px solid var(--hair); padding:10px 12px; font-family:inherit; font-size:16px; border-radius:2px;}
+textarea{min-height:80px; resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--gold);
+  box-shadow:0 0 0 1px rgba(230,196,115,.35), 0 0 18px -6px rgba(230,196,115,.4);}
+.status{margin-top:10px; padding:10px 12px; font-size:13px; display:none; border:1px solid;}
+.status.show{display:block;}
+.status.err{background:rgba(58,16,20,.6); color:#f0b0ab; border-color:rgba(224,108,108,.4);}
+.status.ok{background:rgba(14,42,26,.6); color:#a9e8c3; border-color:rgba(127,216,160,.4);}
+.status.info{background:rgba(16,24,52,.7); color:#aebdf0; border-color:rgba(120,140,220,.4);}
+#preview-wrap{display:none; margin-top:12px;}
+#preview-img{width:100%; border:1px solid var(--hair-strong); max-height:420px; object-fit:contain; background:#000;}
+.shots-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:8px;}
+.shots-grid input{min-height:52px; text-align:center; font-size:18px; font-weight:700; padding:6px;
+  background:rgba(10,13,26,.9);}
+.day-header{display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  padding:16px 4px 8px; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  border-bottom:1px dashed var(--hair); margin-bottom:10px;}
+.day-header .day-date{color:var(--gold-bright); font-weight:800; font-size:12px;}
+.day-header .day-sum{color:var(--muted); letter-spacing:.08em;}
+.entry-item{position:relative; overflow:hidden; cursor:pointer; background:var(--panel);
+  border:1px solid var(--hair); padding:12px; margin-bottom:10px; min-height:72px;
+  display:flex; align-items:center; gap:12px; transition:transform .12s, border-color .15s;}
+.entry-item:active{transform:scale(.99); border-color:var(--hair-strong);}
+.entry-thumb{width:56px; height:56px; object-fit:cover; background:#000; flex:none; border:1px solid var(--hair);}
+.entry-info{flex:1; min-width:0;}
+.entry-title{font-weight:700; font-size:15px; letter-spacing:.04em;}
+.entry-sub{color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.entry-score{text-align:right; flex:none;}
+.entry-score .val{font-size:22px; font-weight:800;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.entry-score .avg{font-size:11px; color:var(--muted); letter-spacing:.08em;}
+.entry-item .score-bar{position:absolute; left:0; bottom:0; height:2px;
+  background:linear-gradient(90deg, rgba(230,196,115,.12), var(--gold)); }
+.kpi-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;}
+.kpi{position:relative; background:var(--panel); border:1px solid var(--hair); padding:16px 12px; text-align:center;}
+.kpi::before{content:""; position:absolute; inset:7px; border:1px solid rgba(230,196,115,.10);
+  border-radius:50%; pointer-events:none;}
+.kpi .v{font-size:24px; font-weight:800; display:inline-block;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.kpi .l{font-size:10px; color:var(--muted); margin-top:4px; letter-spacing:.18em; text-transform:uppercase;}
+canvas.chart{width:100%; height:200px; display:block;}
+.acc-item{border:1px solid var(--hair); margin-bottom:10px; background:var(--panel); position:relative;}
+.acc-head{width:100%; background:none; border:none; color:var(--text); font-family:inherit;
+  font-size:14px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; text-align:left;
+  padding:14px 16px; min-height:52px; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;}
+.acc-head .chev{transition:transform .2s; color:var(--gold-deep); flex:none;}
+.acc-item.open .acc-head .chev{transform:rotate(90deg); color:var(--gold);}
+.acc-item.open{border-color:var(--hair-strong);}
+.acc-body{display:none; padding:0 16px 14px;}
+.acc-item.open .acc-body{display:block;}
+.tip{border-top:1px solid rgba(230,196,115,.14); padding:10px 0;}
+.tip:first-child{border-top:none;}
+.tip .merksatz{font-weight:700; color:var(--gold-bright); font-size:14px; letter-spacing:.03em;}
+.tip p{margin:4px 0 0; font-size:13px;}
+.modal-overlay{display:none; position:fixed; inset:0; z-index:50; background:rgba(2,3,8,.78);
+  backdrop-filter:blur(4px); padding:16px; align-items:flex-end; justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal{position:relative; background:rgba(12,15,30,.96); width:100%; max-width:780px;
+  max-height:88vh; overflow-y:auto; padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  border:1px solid var(--hair-strong);}
+.modal::before{content:""; position:absolute; top:-1px; left:-1px; width:16px; height:16px;
+  border-top:2px solid var(--gold); border-left:2px solid var(--gold);}
+.modal::after{content:""; position:absolute; bottom:-1px; right:-1px; width:16px; height:16px;
+  border-bottom:2px solid var(--gold); border-right:2px solid var(--gold);}
+.modal-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+.modal-head h2{margin:0; font-size:15px; letter-spacing:.15em; text-transform:uppercase; color:var(--gold-bright);}
+#detail-photo{width:100%; border:1px solid var(--hair-strong); background:#000; max-height:50vh; object-fit:contain;}
+.shot-chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+.chip{background:rgba(24,29,52,.8); border:1px solid var(--hair); padding:6px 12px;
+  font-weight:700; font-size:14px; border-radius:2px;}
+.chip.top{border-color:var(--gold); color:var(--gold-bright);}
+.chip.z-max{background:linear-gradient(135deg, rgba(243,223,160,.25), rgba(169,131,47,.25));
+  border-color:var(--gold); color:var(--gold-bright);}
+.chip.z-ten{border-color:rgba(230,196,115,.5);}
+.chip.z-low{border-color:rgba(224,108,108,.55); color:#f0b0ab;}
+.empty{color:var(--muted); text-align:center; padding:40px 10px; font-size:14px; letter-spacing:.05em;}
+/* ================= Startmenü ================= */
+#start-screen{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; padding:24px;
+  background:
+    radial-gradient(700px 500px at 50% -10%, rgba(230,196,115,.10), transparent 60%),
+    radial-gradient(600px 500px at 15% 90%, rgba(90,110,255,.10), transparent 60%),
+    rgba(5,7,15,.97);
+  transition:opacity .3s, visibility .3s;}
+#start-screen.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+.start-emblem{color:var(--gold); filter:drop-shadow(0 0 14px rgba(230,196,115,.6)); animation:spinSlow 40s linear infinite;}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+.start-title{font-size:22px; letter-spacing:.3em; text-transform:uppercase; margin:14px 0 0; font-weight:600; text-align:center;}
+.start-title b{font-weight:800;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.start-sub{margin:2px 0 22px;}
+.start-menu{width:min(340px, 88vw); display:flex; flex-direction:column; gap:10px;}
+/* ================= Duell: LED-Display ================= */
+.phase{display:none;}
+.phase.active{display:block;}
+.boss-item{display:flex; align-items:center; gap:12px; padding:12px; margin-bottom:10px;
+  background:rgba(10,13,26,.6); border:1px solid var(--hair);}
+.boss-avatar{width:46px; height:46px; border-radius:50%; flex:none; display:flex; align-items:center;
+  justify-content:center; font-weight:800; font-size:17px; color:#0a0d1a; background:var(--opp);
+  box-shadow:0 0 14px -2px var(--opp);}
+.boss-info{flex:1; min-width:0;}
+.boss-name{font-weight:700; font-size:15px; letter-spacing:.04em;}
+.boss-record{font-size:12px; color:var(--muted); letter-spacing:.06em;}
+.duell-board{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+.board-col{position:relative; background:rgba(6,8,18,.85); border:1px solid var(--hair);
+  padding:14px 12px; text-align:center; overflow:hidden;}
+.board-col.opp{border-color:var(--opp); box-shadow:0 0 22px -10px var(--opp);}
+.board-col h3{margin:0 0 6px; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
+.big-score{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;
+  font-size:52px; font-weight:800; line-height:1.05; color:var(--opp);
+  text-shadow:0 0 20px var(--opp); transition:transform .12s;}
+.big-score.flash{animation:flashIn .45s ease;}
+@keyframes flashIn{0%{transform:scale(1.35); opacity:.25;} 100%{transform:scale(1); opacity:1;}}
+.mid-score{font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;
+  font-size:20px; color:var(--text); margin-top:4px;}
+.dots{display:flex; flex-wrap:wrap; gap:18px 26px; justify-content:center; margin-top:12px;}
+.dot-series{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.ds-label{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);}
+.ds-sum{font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;
+  font-size:13px; font-weight:800; color:var(--gold-bright); min-height:15px;}
+.dot-series .ds-dots{display:grid; grid-template-columns:repeat(5,auto); gap:6px; margin-top:2px;}
+.dot{width:9px; height:9px; border-radius:2px; background:#1a2140; transition:background .2s, box-shadow .2s;}
+.dot.on{background:var(--opp); box-shadow:0 0 6px -1px var(--opp);}
+.led{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.swatches{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;}
+.swatch{width:38px; height:38px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0;}
+.swatch.sel{border-color:#fff; box-shadow:0 0 10px -2px currentColor;}
+.hist-row{display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:8px;
+  background:rgba(10,13,26,.6); border:1px solid var(--hair); font-size:13px;}
+.hist-row .res{font-weight:800; letter-spacing:.06em;}
+.hist-row .res.w{color:var(--ok);}
+.hist-row .res.l{color:var(--danger);}
+.hist-row .res.d{color:var(--muted);}
+.series-row{display:flex; align-items:center; gap:8px; margin-top:8px;}
+.series-row label{flex:none; width:64px; font-size:11px; color:var(--gold); letter-spacing:.14em; text-transform:uppercase;}
+.series-row input{flex:1; text-align:center; font-size:18px; font-weight:700;}
+</style>
+</head>
+<body>
+<canvas id="bg-stars" aria-hidden="true"></canvas>
+
+<!-- ============ Startmenü ============ -->
+<div id="start-screen">
+  <svg class="start-emblem" viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M12 2 L21 19 H3 Z"/><circle cx="12" cy="13.5" r="4.6"/><circle cx="12" cy="13.5" r="2.4"/><circle cx="12" cy="13.5" r="0.7" fill="currentColor"/>
+  </svg>
+  <h1 class="start-title">Schießbuch<br><b>10m</b></h1>
+  <p class="muted start-sub">Wähle dein Programm</p>
+  <div class="start-menu">
+    <button class="btn" data-go="neu">Neuer Eintrag</button>
+    <button class="btn" data-go="duell">Duell</button>
+    <button class="btn secondary" data-go="buch">Schießbuch</button>
+    <button class="btn secondary" data-go="stat">Statistik</button>
+    <button class="btn secondary" data-go="train">Training</button>  </div>
+</div>
+
+<header>
+  <h1>
+    <button class="icon-btn" id="btn-menu" title="Startmenü" aria-label="Startmenü" style="width:36px;height:36px;margin-right:-6px">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3 L20 18 H4 Z"/><circle cx="12" cy="13.5" r="2.6"/>
+      </svg>
+    </button>
+    Schießbuch <b>10m</b>
+  </h1>
+  <button class="icon-btn" id="btn-settings" title="Einstellungen" aria-label="Einstellungen">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+<!-- ============ TAB 1: Neuer Eintrag ============ -->
+<section id="tab-neu" class="tab active">
+  <div class="card">
+    <h2>Foto vom Zielbildschirm</h2>
+    <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+    <button class="btn" id="btn-photo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+      </svg>Foto aufnehmen / auswählen
+    </button>
+    <div id="preview-wrap"><img id="preview-img" alt="Foto-Vorschau"></div>
+    <button class="btn" id="btn-analyze">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+      </svg>Foto per KI auswerten
+    </button>
+    <button class="btn secondary" id="btn-manual">Manuell eintragen (ohne KI)</button>
+    <div id="neu-status" class="status"></div>
+  </div>
+  <div class="card" id="confirm-card" style="display:none">
+    <h2 id="confirm-title">Bitte prüfen &amp; korrigieren</h2>
+    <div style="display:flex; gap:10px;">
+      <div style="flex:1"><label class="field" for="in-datum">Datum</label><input id="in-datum" type="date"></div>
+      <div style="flex:1"><p class="muted" id="confirm-info" style="margin:26px 0 0"></p></div>
+    </div>
+    <label class="field">Schnelleingabe: Gesamt + Serien (Standard)</label>
+    <div style="margin-top:2px">
+      <div class="series-row"><label>Gesamt</label><input id="q-total" type="text" inputmode="decimal" class="led" placeholder="z. B. 397,2"></div>
+      <div class="series-row"><label>Serie 1</label><input id="q-s1" type="text" inputmode="decimal" class="led" placeholder="z. B. 99,4"></div>
+      <div class="series-row"><label>Serie 2</label><input id="q-s2" type="text" inputmode="decimal" class="led" placeholder="z. B. 99,4"></div>
+      <div class="series-row"><label>Serie 3</label><input id="q-s3" type="text" inputmode="decimal" class="led" placeholder="z. B. 99,4"></div>
+      <div class="series-row"><label>Serie 4</label><input id="q-s4" type="text" inputmode="decimal" class="led" placeholder="z. B. 99,4"></div>
+      <p class="muted" style="margin:6px 0 0">Dezimalwerte mit Komma erlaubt, max. 436 gesamt (40 × 10,9). Alle 4 Serien = sauber auf 40 Schüsse verteilt. Nur Gesamt = realistische Schätzung.</p>
+    </div>
+    <details id="shots-details" style="margin-top:10px">
+      <summary class="muted" style="cursor:pointer; font-weight:700">Alternativeingabe: alle 40 Einzelwerte (wenn du ganz genau sein willst)</summary>
+      <div class="shots-grid" id="shots-grid" style="margin-top:8px"></div>
+      <div style="margin-top:8px">
+        <button class="btn secondary small" id="btn-add-shot">+ Schuss</button>
+        <button class="btn secondary small" id="btn-clear-shots">Alles leeren</button>
+      </div>
+    </details>
+    <p class="muted" id="live-summary" style="margin-top:10px; font-size:15px; color:var(--text); font-weight:700;"></p>
+    <label class="field" for="in-notiz">Notiz</label>
+    <textarea id="in-notiz" placeholder="Schussbild, Ausreißer, Bedingungen…"></textarea>
+    <button class="btn" id="btn-save">Speichern</button>
+    <button class="btn secondary" id="btn-cancel">Abbrechen</button>
+  </div>
+</section>
+
+<!-- ============ TAB 2: Schießbuch ============ -->
+<section id="tab-buch" class="tab"><div id="buch-liste"></div></section>
+
+<!-- ============ TAB 3: Statistik ============ -->
+<section id="tab-stat" class="tab">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v" id="kpi-schuesse">0</div><div class="l">Schüsse gesamt</div></div>
+    <div class="kpi"><div class="v" id="kpi-schnitt">–</div><div class="l">Schnitt</div></div>
+    <div class="kpi"><div class="v" id="kpi-serie10">–</div><div class="l">Beste 10er-Serie</div></div>
+    <div class="kpi"><div class="v" id="kpi-training">–</div><div class="l">Beste Einheit</div></div>
+  </div>
+  <div class="card"><h2>Durchschnitt pro Trainingseinheit</h2><canvas class="chart" id="chart-line"></canvas></div>
+</section>
+
+<!-- ============ TAB 4: Training ============ -->
+<section id="tab-train" class="tab">
+  <div id="train-accordion"></div>
+  <div class="card"><h2>Übungsprogramme</h2><div id="train-programs"></div></div>
+</section>
+
+<!-- ============ TAB 5: Duell ============ -->
+<section id="tab-duell" class="tab">
+  <!-- Phase: Home (Bosse + Verlauf) -->
+  <div id="duell-home" class="phase active">
+    <div id="duell-resume" class="status info"></div>
+    <div class="card">
+      <h2>Gegner</h2>
+      <div id="boss-list"></div>
+      <button class="btn" id="btn-new-boss">Neuen Gegner anlegen</button>
+    </div>
+    <div class="card">
+      <h2>Duell-Verlauf</h2>
+      <div id="duell-history"></div>
+      <button class="btn secondary small danger" id="btn-clear-history">Duell-Verlauf löschen</button>
+    </div>
+  </div>
+  <!-- Phase: Live (Gegnentafel) -->
+  <div id="duell-live" class="phase"></div>
+  <!-- Phase: Ergebnis-Eingabe -->
+  <div id="duell-input" class="phase"></div>
+  <!-- Phase: Ende -->
+  <div id="duell-end" class="phase"></div>
+</section>
+</main>
+
+<!-- ============ Untere Tab-Navigation ============ -->
+<nav class="bottom">
+  <button data-tab="neu" class="active" aria-label="Neuer Eintrag">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Neu
+  </button>
+  <button data-tab="buch" aria-label="Schießbuch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Buch
+  </button>
+  <button data-tab="stat" aria-label="Statistik">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="20"/><polyline points="4,14 9,9 13,13 20,5"/></svg>Stat
+  </button>
+  <button data-tab="duell" aria-label="Duell">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4 L13 13 M20 4 L11 13 M7 20 L4 17 M17 20 L20 17"/><circle cx="12" cy="15" r="2.4"/></svg>Duell
+  </button>
+  <button data-tab="train" aria-label="Training">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Train
+  </button>
+</nav>
+
+<!-- ============ Modal: Einstellungen ============ -->
+<div class="modal-overlay" id="settings-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Einstellungen</h2>
+      <button class="icon-btn" data-close="settings-overlay" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <label class="field" for="set-url">API-URL (OpenAI-kompatibel, chat/completions)</label>
+    <input id="set-url" type="url" placeholder="http://localhost:1234/v1/chat/completions">
+    <label class="field" for="set-model">Modellname</label>
+    <input id="set-model" type="text" placeholder="z. B. llava, qwen2-vl, gpt-4o-mini">
+    <label class="field" for="set-key">API-Key (optional, darf leer bleiben)</label>
+    <input id="set-key" type="password" placeholder="leer lassen bei lokalem Server">
+    <button class="btn" id="btn-save-settings">Einstellungen speichern</button>
+    <div style="height:14px"></div>
+    <button class="btn secondary" id="btn-export-json">JSON-Export (inkl. Fotos)</button>
+    <button class="btn secondary" id="btn-export-csv">CSV-Export (Werte)</button>
+    <button class="btn secondary" id="btn-import-json">JSON-Import</button>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+    <p class="muted" style="margin-top:12px">Alle Daten liegen lokal im Browser (IndexedDB / localStorage). Nur die KI-Auswertung nutzt das Netzwerk.</p>
+  </div>
+</div>
+
+<!-- ============ Modal: Eintrag-Detail ============ -->
+<div class="modal-overlay" id="detail-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="detail-title">Training</h2>
+      <button class="icon-btn" data-close="detail-overlay" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<!-- ============ Modal: Bos anlegen ============ -->
+<div class="modal-overlay" id="boss-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Neuer Gegner</h2>
+      <button class="icon-btn" data-close="boss-overlay" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <label class="field" for="boss-name">Name</label>
+    <input id="boss-name" type="text" placeholder="z. B. Vereinsfeind, Coach Müller…" maxlength="30">
+    <label class="field">Akzentfarbe</label>
+    <div class="swatches" id="boss-swatches"></div>
+    <label class="field" for="boss-source">Basis-Ergebnis</label>
+    <select id="boss-source"></select>
+    <div id="boss-gen-wrap" style="display:none">
+      <label class="field" for="boss-schnitt">Ziel-Schnitt für generierte 40 Schüsse</label>
+      <input id="boss-schnitt" type="text" inputmode="decimal" placeholder="10,0">
+      <p class="muted" style="margin-top:4px">Die 40 Gegnerschüsse werden mit realistischer Streuung um diesen Schnitt erzeugt.</p>
+    </div>
+    <label class="field" for="boss-rhythm">Schussrhythmus: Sekunden pro Schuss</label>
+    <input id="boss-rhythm" type="number" inputmode="numeric" min="30" max="120" value="60">
+    <div style="margin-top:8px">
+      <button class="btn secondary small rhythm-preset" data-r="45">Schnell 45s</button>
+      <button class="btn secondary small rhythm-preset" data-r="60">Gemächlich 60s</button>
+      <button class="btn secondary small rhythm-preset" data-r="75">Ruhig 75s</button>
+      <button class="btn secondary small rhythm-preset" data-r="90">Gelassen 90s</button>
+    </div>
+    <button class="btn" id="btn-save-boss">Gegner speichern</button>
+  </div>
+</div>
+<script>
+"use strict";
+/* =========================================================================
+   Schießbuch Luftgewehr 10m – „Sternenloge" + Duell
+   ========================================================================= */
+const $ = s => document.querySelector(s);
+const de = v => (v === null || v === undefined || v === "") ? "" : String(v).replace(".", ",");
+const num = v => parseFloat(String(v).trim().replace(",", "."));
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fmtDate = iso => { if(!iso) return ""; const [y,m,t]=iso.split("-"); return `${t}.${m}.${y}`; };
+const fmtTime = ts => new Date(ts).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"});
+const fmtSec = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const round1 = v => Math.round(v * 10) / 10;
+const ringVal = v => Math.floor(v + 1e-9);   /* Liga: aus Dezimalwert vollen Ring machen (9,4 -> 9) */
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; };
+
+function chunk10(arr){
+  const out = [];
+  for(let i = 0; i < arr.length; i += 10){
+    out.push(round1(arr.slice(i, i + 10).reduce((a,b)=>a+b, 0)));
+  }
+  return out;
+}
+
+function status(msg, kind){
+  const el = $("#neu-status");
+  el.className = "status" + (kind ? " show " + kind : "");
+  el.textContent = msg;
+}
+
+/* ---------------- IndexedDB (geteilte Datenquelle für alle Tabs) ---------------- */
+const DB_NAME = "schiessbuch", STORE = "eintraege";
+let _db = null;
+function openDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains(STORE)){
+        const s = d.createObjectStore(STORE, {autoIncrement:true, keyPath:"id"});
+        s.createIndex("datum", "datum");
+        s.createIndex("ts", "ts");
+      }
+    };
+    req.onsuccess = e => { _db = e.target.result; resolve(); };
+    req.onerror = e => reject(e.target.error);
+  });
+}
+const _store = mode => _db.transaction(STORE, mode).objectStore(STORE);
+const dbAdd = obj => new Promise((res, rej) => { const r=_store("readwrite").add(obj); r.onsuccess=()=>res(r.result); r.onerror=e=>rej(e.target.error); });
+const dbPut = obj => new Promise((res, rej) => { const r=_store("readwrite").put(obj);  r.onsuccess=()=>res(r.result); r.onerror=e=>rej(e.target.error); });
+const dbDel = id  => new Promise((res, rej) => { const r=_store("readwrite").delete(id); r.onsuccess=()=>res(); r.onerror=e=>rej(e.target.error); });
+const dbGet = id  => new Promise((res, rej) => { const r=_store("readonly").get(id); r.onsuccess=()=>res(r.result); r.onerror=e=>rej(e.target.error); });
+function dbAll(){
+  return new Promise((res, rej) => {
+    const r = _store("readonly").getAll();
+    r.onsuccess = () => res((r.result||[]).sort((a,b)=> b.ts - a.ts));
+    r.onerror = e => rej(e.target.error);
+  });
+}
+const blobToDataURL = blob => new Promise((res, rej) => {
+  const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob);
+});
+function dataURLtoBlob(u){ return fetch(u).then(r => r.blob()); }
+
+function downscale(file, maxEdge){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      cv.toBlob(b => b ? resolve(b) : reject(new Error("canvas.toBlob fehlgeschlagen")), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Bild konnte nicht geladen werden")); };
+    img.src = url;
+  });
+}
+function makeThumb(blob){
+  return new Promise(res => {
+    const url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const s = Math.min(1, 256 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      cv.toBlob(b => res(b || blob), "image/jpeg", 0.8);
+    };
+    img.onerror = () => res(blob);
+    img.src = url;
+  });
+}
+
+/* ---------------- Einstellungen (API) ---------------- */
+const DEF_SETTINGS = { url:"http://localhost:1234/v1/chat/completions", model:"", key:"" };
+function getSettings(){
+  try { return Object.assign({}, DEF_SETTINGS, JSON.parse(localStorage.getItem("sb_settings") || "{}")); }
+  catch(e){ return Object.assign({}, DEF_SETTINGS); }
+}
+function saveSettings(s){ localStorage.setItem("sb_settings", JSON.stringify(s)); }
+function openSettingsModal(){
+  const s = getSettings();
+  $("#set-url").value = s.url; $("#set-model").value = s.model; $("#set-key").value = s.key;
+  $("#settings-overlay").classList.add("show");
+}
+
+/* ---------------- KI-Aufruf (für Tab Neu UND Duell-Foto-Serien) ---------------- */
+const SYSTEM_PROMPT = 'Du siehst den Bildschirm eines elektronischen Luftgewehr-Zielgeräts (10m, Dezimalwertung, typisch 40 Schüsse). Layout: oben das Gesamtergebnis in Zehnteln (z. B. 409.2), darunter die Einzelwerte der Schüsse mit Schussnummer, unten der Durchschnitt pro Schuss. Extrahiere ALLE sichtbaren Einzelwerte in der Reihenfolge. Antworte AUSSCHLIESSLICH mit validem JSON: {"datum": "YYYY-MM-DD", "schuesse": [Dezimalwerte in Schussreihenfolge], "notiz": "kurze Beobachtung"}. Erfinde nichts: wenn ein Wert unsicher ist, nutze null.';
+async function callVision(dataUrl){
+  const s = getSettings();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  const body = {
+    model: s.model || "local-vision",
+    messages: [
+      { role:"system", content: SYSTEM_PROMPT },
+      { role:"user", content: [
+          { type:"text", text: "Bitte die Einzelwerte dieses Zielbildschirms auswerten." },
+          { type:"image_url", image_url: { url: dataUrl } }
+      ]}
+    ]
+  };
+  try{
+    const headers = { "Content-Type":"application/json" };
+    if(s.key) headers["Authorization"] = "Bearer " + s.key;
+    const res = await fetch(s.url, { method:"POST", headers, body: JSON.stringify(body), signal: ctrl.signal });
+    if(!res.ok) throw new Error("HTTP " + res.status + " vom Server");
+    const j = await res.json();
+    const txt = j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : "";
+    return parseAiJson(txt);
+  }catch(err){
+    if(err.name === "AbortError") throw new Error("Timeout nach 60 s.");
+    if(err instanceof TypeError) throw new Error("Server nicht erreichbar (" + s.url + ").");
+    throw err;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+function parseAiJson(txt){
+  if(!txt || !txt.trim()) throw new Error("Leere Modellantwort.");
+  let t = txt.trim().replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/, "");
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if(a === -1 || b === -1) throw new Error("Antwort enthält kein JSON.");
+  t = t.slice(a, b + 1);
+  const o = JSON.parse(t);
+  const schuesse = Array.isArray(o.schuesse) ? o.schuesse.map(v => (typeof v === "number" ? v : num(v))).filter(v => !isNaN(v)) : [];
+  return { datum: null, schuesse, notiz: typeof o.notiz === "string" ? o.notiz : "" };
+}
+
+/* ---------------- Tab-Navigation ---------------- */
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  $("#tab-" + name).classList.add("active");
+  document.querySelectorAll("nav.bottom button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  if(name === "buch") renderBuch();
+  if(name === "stat") renderStat();
+  if(name === "duell") renderDuellHome();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav.bottom button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+document.querySelectorAll("[data-close]").forEach(b =>
+  b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("show")));
+
+/* ---------------- Startmenü ---------------- */
+function initStartScreen(){
+  document.querySelectorAll("[data-go]").forEach(b =>
+    b.addEventListener("click", () => {
+      $("#start-screen").classList.add("hidden");
+      showTab(b.dataset.go);
+    }));
+  $("#btn-menu").addEventListener("click", () => $("#start-screen").classList.remove("hidden"));}
+
+/* ---------------- Sternenhimmel ---------------- */
+function initStarfield(){
+  const cv = document.getElementById("bg-stars");
+  if(!cv) return;
+  const ctx = cv.getContext("2d");
+  let stars = [], W = 0, H = 0;
+  function resize(){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(180, Math.round(W * H / 9000));
+    stars = Array.from({length: count}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.3 + 0.3,
+      base: Math.random() * 0.5 + 0.25,
+      amp: Math.random() * 0.35,
+      speed: Math.random() * 0.0012 + 0.0004,
+      phase: Math.random() * Math.PI * 2,
+      gold: Math.random() < 0.12
+    }));
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  function frame(t){
+    ctx.clearRect(0, 0, W, H);
+    for(const s of stars){
+      const a = Math.max(0.05, s.base + s.amp * Math.sin(t * s.speed + s.phase));
+      ctx.fillStyle = s.gold ? "rgba(230,196,115," + a + ")" : "rgba(210,220,255," + a + ")";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) requestAnimationFrame(frame); });
+  requestAnimationFrame(frame);
+}
+
+/* =========================================================================
+   TAB 1: Neuer Eintrag
+   ========================================================================= */
+const draft = { fotoBlob:null, fotoDataUrl:null, editingId:null, editTs:null };
+
+$("#btn-photo").addEventListener("click", () => $("#photo-input").click());
+$("#photo-input").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  status("", "");
+  try{
+    const jpeg = await downscale(f, 1024);
+    draft.fotoBlob = jpeg;
+    draft.fotoDataUrl = await blobToDataURL(jpeg);
+    $("#preview-img").src = draft.fotoDataUrl;
+    $("#preview-wrap").style.display = "block";
+    status("Foto bereit. Jetzt auswerten oder manuell eintragen.", "info");
+  }catch(err){
+    status("Foto konnte nicht verarbeitet werden: " + err.message, "err");
+  }
+  e.target.value = "";
+});
+
+$("#btn-analyze").addEventListener("click", async () => {
+  if(!draft.fotoDataUrl){ status("Bitte zuerst ein Foto aufnehmen oder auswählen.", "err"); return; }
+  status("Analysiere Foto per KI … (kann einen Moment dauern)", "info");
+  try{
+    const r = await callVision(draft.fotoDataUrl);
+    showConfirm({ datum: r.datum || todayISO(), schuesse: r.schuesse, notiz: r.notiz });
+    status(r.schuesse.length ? "KI-Auswertung erfolgreich – bitte prüfen!" : "KI lieferte keine Werte – bitte manuell eintragen.", r.schuesse.length ? "ok" : "info");
+  }catch(err){
+    showConfirm({ datum: todayISO(), schuesse: [], notiz: "" });
+    status("KI fehlgeschlagen: " + err.message + " – bitte Werte manuell eintragen.", "err");
+  }
+});
+
+$("#btn-manual").addEventListener("click", () => {
+  showConfirm({ datum: todayISO(), schuesse: [], notiz: "" });
+  status("", "");
+});
+
+function showConfirm(data){
+  draft.editingId = null; draft.editTs = null;
+  const sdNew = $("#shots-details"); if(sdNew) sdNew.open = false;   /* Standard ist die Schnelleingabe */
+  ["#q-total","#q-s1","#q-s2","#q-s3","#q-s4"].forEach(s => { const el = $(s); if(el) el.value = ""; });
+  $("#confirm-title").textContent = "Bitte prüfen & korrigieren";
+  $("#confirm-info").textContent = "Eintrag: " + fmtDate($("#in-datum").value) + ", " + fmtTime(Date.now()) + " Uhr";
+  $("#in-datum").value = data.datum || todayISO();
+  $("#in-notiz").value = data.notiz || "";
+  renderShotInputs(data.schuesse && data.schuesse.length ? data.schuesse : new Array(40).fill(""));
+  updateLive();
+  $("#confirm-card").style.display = "block";
+  $("#confirm-card").scrollIntoView({behavior:"smooth"});
+}
+function renderShotInputs(values){
+  const grid = $("#shots-grid");
+  grid.innerHTML = "";
+  values.forEach(v => addShotInput(v));
+}
+function addShotInput(v){
+  const inp = document.createElement("input");
+  inp.type = "text"; inp.inputMode = "decimal";
+  inp.className = "shot-inp";
+  inp.placeholder = "–";
+  inp.value = (v === "" || v === null || v === undefined) ? "" : de(v);
+  $("#shots-grid").appendChild(inp);
+}
+$("#btn-add-shot").addEventListener("click", () => { addShotInput(""); updateLive(); });
+$("#btn-clear-shots").addEventListener("click", () => {
+  document.querySelectorAll("#shots-grid .shot-inp").forEach(i => i.value = "");
+  updateLive();
+});
+$("#shots-grid").addEventListener("input", updateLive);
+function updateLive(){
+  let n = 0, s = 0, bad = 0;
+  document.querySelectorAll("#shots-grid .shot-inp").forEach(i => {
+    const t = i.value.trim();
+    if(t === "") return;
+    const v = num(t);
+    if(isNaN(v)){ bad++; return; }
+    n++; s += v;
+  });
+  const serien = n ? chunk10(collectShots().vals).map(v => de(v)).join(" · ") : "";
+  $("#live-summary").textContent = n
+    ? `${n} Schüsse · ${de(Math.round(s*10)/10)} Ringe · Ø ${de((s/n).toFixed(2))}${serien ? " · Serien: " + serien : ""}`
+    : "";
+  if(bad > 0) $("#live-summary").innerHTML += ` <span style="color:var(--danger)">(${bad} ungültig)</span>`;
+}
+function collectShots(){
+  const vals = []; let bad = 0;
+  document.querySelectorAll("#shots-grid .shot-inp").forEach(i => {
+    const t = i.value.trim();
+    if(t === "") return;
+    const v = num(t);
+    if(isNaN(v)){ bad++; return; }
+    vals.push(v);
+  });
+  return { vals, bad };
+}
+
+/* ---------- Rückfallebene: Gesamt + Serien -> 40 DEZIMALwerte (Schießbuch) ---------- */
+/* 10 Dezimalwerte (0–10,9 in 0,1-Schritten), Summe exakt sumZehntel (in Zehnteln) */
+function distribute10dec(sumZehntel){
+  sumZehntel = clamp(Math.round(sumZehntel), 0, 1090);
+  const base = sumZehntel / 10, vals = [];
+  for(let i = 0; i < 10; i++){
+    const noise = (Math.random() + Math.random() - 1) * 14;
+    vals.push(clamp(Math.round(base + noise), 0, 109));
+  }
+  let diff = sumZehntel - vals.reduce((a,b)=>a+b, 0), guard = 0;
+  while(diff !== 0 && guard++ < 4000){
+    const i = Math.floor(Math.random() * 10);
+    if(diff > 0 && vals[i] < 109){ vals[i]++; diff--; }
+    else if(diff < 0 && vals[i] > 0){ vals[i]--; diff++; }
+  }
+  return vals.map(v => v / 10);
+}
+/* 40 Dezimalwerte (0–10,9), Summe exakt totalZehntel */
+function simulate40dec(totalZehntel){
+  totalZehntel = clamp(Math.round(totalZehntel), 0, 4360);
+  const base = totalZehntel / 40, vals = [];
+  for(let i = 0; i < 40; i++){
+    const noise = (Math.random() + Math.random() - 1) * 10;
+    vals.push(clamp(Math.round(base + noise), 0, 109));
+  }
+  let diff = totalZehntel - vals.reduce((a,b)=>a+b, 0), guard = 0;
+  while(diff !== 0 && guard++ < 8000){
+    const i = Math.floor(Math.random() * 40);
+    if(diff > 0 && vals[i] < 109){ vals[i]++; diff--; }
+    else if(diff < 0 && vals[i] > 0){ vals[i]--; diff++; }
+  }
+  return vals.map(v => v / 10);
+}
+function buildQuickShots(){
+  const total = num($("#q-total").value.trim());
+  const series = ["#q-s1","#q-s2","#q-s3","#q-s4"].map(s => num($(s).value.trim()));
+  const filled = series.filter(v => !isNaN(v));
+  if(isNaN(total) && filled.length === 0) return null;
+  if(isNaN(total) && filled.length > 0 && filled.length < 4){
+    status("Schnelleingabe: entweder nur Gesamt ODER alle 4 Serien angeben.", "err");
+    return null;
+  }
+  const z = v => Math.round(v * 10);   /* auf Zehntel-Umrechnung */
+  if(filled.length === 4){
+    const schuesse = series.map(s => distribute10dec(z(s))).flat();
+    const ssum = Math.round(filled.reduce((a,b)=>a+b, 0) * 10);
+    const note = "Schnelleingabe (Serien " + filled.map(v => de(v.toFixed(1))).join("/") + ")" +
+      (!isNaN(total) && Math.abs(ssum - z(total)) > 0 ? " · Achtung: Serien-Summe " + de((ssum/10).toFixed(1)) + " ≠ Gesamt " + de(total.toFixed(1)) : "");
+    return { vals: schuesse, note };
+  }
+  if(!isNaN(total)){
+    const note = "Schnelleingabe (Gesamt " + de(total.toFixed(1)) + ", geschätzt)" + (z(total) > 4360 ? " · auf 436 gekappt" : "");
+    return { vals: simulate40dec(z(total)), note };
+  }
+  return null;
+}
+$("#btn-cancel").addEventListener("click", () => {
+  $("#confirm-card").style.display = "none";
+  resetNewForm();
+});
+$("#btn-save").addEventListener("click", async () => {
+  const { vals: gridVals, bad } = collectShots();
+  if(bad > 0){ status(bad + " Eingabe(n) waren keine gültigen Zahlen und wurden übersprungen.", "err"); return; }
+  let schuesse = gridVals;
+  let quickNote = "";
+  if(schuesse.length === 0){
+    const q = buildQuickShots();
+    if(!q){ status("Bitte einen Schuss eingeben – oder die Rückfallebene „Gesamt + Serien“ nutzen.", "err"); return; }
+    schuesse = q.vals; quickNote = q.note;
+  }
+  const entry = {
+    datum: $("#in-datum").value || todayISO(),
+    schuesse,
+    ringe: Math.round(schuesse.reduce((a,b)=>a+b, 0) * 1000) / 1000,
+    notiz: quickNote ? ($("#in-notiz").value.trim() + " · " + quickNote) : $("#in-notiz").value.trim(),
+    foto: draft.fotoBlob,
+    thumb: draft.fotoBlob ? await makeThumb(draft.fotoBlob) : null,
+    ts: draft.editTs || Date.now()
+  };
+  if(draft.editingId){ entry.id = draft.editingId; await dbPut(entry); }
+  else { await dbAdd(entry); }
+  draft.fotoBlob = null; draft.fotoDataUrl = null; draft.editingId = null; draft.editTs = null;
+  $("#confirm-card").style.display = "none";
+  $("#preview-wrap").style.display = "none";
+  resetNewForm();
+  status("Gespeichert.", "ok");
+  setTimeout(() => status("", ""), 2500);
+});
+function resetNewForm(){
+  $("#in-notiz").value = "";
+  $("#shots-grid").innerHTML = "";
+  ["#q-total","#q-s1","#q-s2","#q-s3","#q-s4"].forEach(s => { const el = $(s); if(el) el.value = ""; });
+  $("#live-summary").textContent = "";
+  draft.fotoBlob = null; draft.fotoDataUrl = null; draft.editingId = null; draft.editTs = null;
+  $("#preview-wrap").style.display = "none";
+}
+
+/* =========================================================================
+   TAB 2: Schießbuch (nach Tag gruppiert)
+   ========================================================================= */
+const _objUrls = [];
+function releaseObjUrls(){ _objUrls.forEach(u => URL.revokeObjectURL(u)); _objUrls.length = 0; }
+
+async function renderBuch(){
+  releaseObjUrls();
+  const list = $("#buch-liste");
+  const entries = await dbAll();
+  if(!entries.length){
+    list.innerHTML = '<div class="empty">Keine Daten im Archiv.<br>Erfasse deine erste Trainingseinheit unter „Neu“.</div>';
+    return;
+  }
+  list.innerHTML = "";
+  const groups = []; const byDay = {};
+  entries.forEach(e => {
+    const k = e.datum || "(ohne Datum)";
+    if(!byDay[k]){ byDay[k] = []; groups.push(k); }
+    byDay[k].push(e);
+  });
+  groups.forEach(k => {
+    const day = byDay[k];
+    const total = day.reduce((a,e) => a + (e.ringe || 0), 0);
+    const n = day.reduce((a,e) => a + (e.schuesse || []).length, 0);
+    const hd = document.createElement("div");
+    hd.className = "day-header";
+    hd.innerHTML = `<span class="day-date">${fmtDate(k)}</span>
+      <span class="day-sum">${n} Schüsse · ${de(Math.round(total*10)/10)} Ringe${day.length > 1 ? " · " + day.length + " Einheiten" : ""}</span>`;
+    list.appendChild(hd);
+    day.forEach(e => {
+      const div = document.createElement("div");
+      div.className = "entry-item";
+      let thumbHtml = '<div class="entry-thumb"></div>';
+      if(e.thumb){ const u = URL.createObjectURL(e.thumb); _objUrls.push(u); thumbHtml = `<img class="entry-thumb" src="${u}" alt="">`; }
+      const avg = e.schuesse && e.schuesse.length ? e.ringe / e.schuesse.length : 0;
+      div.innerHTML = `
+        ${thumbHtml}
+        <div class="entry-info">
+          <div class="entry-title">${fmtTime(e.ts)} Uhr${e.duell ? " · Duell" : ""}</div>
+          <div class="entry-sub">${e.schuesse ? e.schuesse.length + " Schüsse" : ""}${e.notiz ? " · " + esc(e.notiz) : ""}</div>
+        </div>
+        <div class="entry-score">
+          <div class="val">${de(Math.round(e.ringe*10)/10)}</div>
+          <div class="avg">Ø ${de(avg.toFixed(2))}</div>
+        </div>`;
+      div.addEventListener("click", () => showDetail(e.id));
+      list.appendChild(div);
+    });
+  });
+}
+
+async function showDetail(id){
+  const e = await dbGet(id);
+  if(!e) return;
+  $("#detail-title").textContent = fmtDate(e.datum) + " · " + fmtTime(e.ts) + " Uhr";
+  let photoHtml = "";
+  if(e.foto){ const u = URL.createObjectURL(e.foto); _objUrls.push(u); photoHtml = `<img id="detail-photo" src="${u}" alt="Zielbildschirm-Foto">`; }
+  const sch = e.schuesse || [];
+  const avg = sch.length ? e.ringe / sch.length : 0;
+  const serien = sch.length ? chunk10(sch).map(v => de(v)).join(" · ") : "";
+  const max = sch.length ? Math.max(...sch) : null;
+  const chips = sch.map(v => `<span class="chip${v===max?" top":""}">${de(v)}</span>`).join("");
+  $("#detail-body").innerHTML = `
+    ${photoHtml}
+    <p class="muted" style="margin:10px 0 0">${sch.length} Schüsse · Gesamt ${de(Math.round(e.ringe*1000)/1000)} · Ø ${de(avg.toFixed(2))}${serien ? "<br>Serien (je 10): " + serien : ""}</p>
+    <div class="shot-chips">${chips}</div>
+    ${e.notiz ? `<p>${esc(e.notiz)}</p>` : ""}
+    <button class="btn secondary" id="btn-edit">Bearbeiten</button>
+    <button class="btn danger" id="btn-del">Löschen</button>`;
+  $("#detail-overlay").classList.add("show");
+  $("#btn-edit").addEventListener("click", () => {
+    $("#detail-overlay").classList.remove("show");
+    showTab("neu");
+    editEntry(e);
+  });
+  $("#btn-del").addEventListener("click", async () => {
+    if(confirm("Trainingseinheit vom " + fmtDate(e.datum) + ", " + fmtTime(e.ts) + " Uhr wirklich löschen?")){
+      await dbDel(e.id);
+      $("#detail-overlay").classList.remove("show");
+      renderBuch();
+    }
+  });
+}
+function editEntry(e){
+  status("", "");
+  const sdEdit = $("#shots-details"); if(sdEdit) sdEdit.open = true;   /* beim Bearbeiten die Einzelwerte zeigen */
+  $("#confirm-title").textContent = "Trainingseinheit bearbeiten";
+  $("#confirm-info").textContent = "Eintrag: " + fmtDate(e.datum) + ", " + fmtTime(e.ts) + " Uhr";
+  $("#in-datum").value = e.datum;
+  $("#in-notiz").value = e.notiz || "";
+  renderShotInputs(e.schuesse || []);
+  updateLive();
+  draft.editingId = e.id; draft.editTs = e.ts;
+  $("#confirm-card").style.display = "block";
+  $("#confirm-card").scrollIntoView({behavior:"smooth"});
+}
+
+/* =========================================================================
+   TAB 3: Statistik
+   ========================================================================= */
+async function renderStat(){
+  const entries = await dbAll();
+  const asc = entries.slice().reverse();
+  let schuesseTotal = 0, summe = 0, bestEinheit = null;
+  for(const e of entries){
+    schuesseTotal += (e.schuesse || []).length;
+    summe += e.ringe || 0;
+    if(e.ringe !== undefined && (bestEinheit === null || e.ringe > bestEinheit)) bestEinheit = e.ringe;
+  }
+  $("#kpi-schuesse").textContent = schuesseTotal;
+  $("#kpi-schnitt").textContent = schuesseTotal ? de((summe/schuesseTotal).toFixed(2)) : "–";
+  const s10 = bestSerie10(asc);
+  $("#kpi-serie10").textContent = s10 !== null ? de(s10) : "–";
+  $("#kpi-training").textContent = bestEinheit !== null ? de(Math.round(bestEinheit*10)/10) : "–";
+  drawLineChart($("#chart-line"), asc.map(e => ({
+    label: fmtDate(e.datum).slice(0,5),
+    value: e.schuesse && e.schuesse.length ? e.ringe/e.schuesse.length : 0
+  })));
+}
+function bestSerie10(entriesAsc){
+  /* FIX: Eine "Serie" besteht nur aus den 10 Schüsse EINER Trainingseinheit
+     (echte Serien-Grenzen, siehe chunk10). Das alte globale gleitende Fenster
+     hat Schüsse über Einheits-/Tagesgrenzen hinweg gemischt und dafür
+     erfundene Serien angezeigt (z. B. 105,4 trotz bestechter realer 104,0). */
+  let best = null;
+  entriesAsc.forEach(e => {
+    const sch = (e.schuesse || []).filter(v => !isNaN(v));
+    chunk10(sch).forEach(s => { if(best === null || s > best) best = s; });
+  });
+  return best;
+}
+function setupCanvas(cv){
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 320, h = cv.clientHeight || 200;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {ctx, w, h};
+}
+function drawLineChart(cv, pts){
+  const {ctx, w, h} = setupCanvas(cv);
+  ctx.clearRect(0,0,w,h);
+  const padL = 44, padR = 10, padT = 12, padB = 26;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  ctx.font = "11px sans-serif"; ctx.fillStyle = "#8d93b8"; ctx.strokeStyle = "#232a4a";
+  if(!pts.length){ ctx.fillText("Noch keine Daten", padL, h/2); return; }
+  let min = Infinity, max = -Infinity;
+  pts.forEach(p => { min = Math.min(min, p.value); max = Math.max(max, p.value); });
+  if(min === max){ min -= 0.5; max += 0.5; }
+  const pad = (max-min)*0.15; min -= pad; max += pad;
+  const X = i => pts.length === 1 ? padL + iw/2 : padL + iw * i/(pts.length-1);
+  const Y = v => padT + ih * (1 - (v-min)/(max-min));
+  for(let g=0; g<=4; g++){
+    const v = min + (max-min)*g/4, y = Y(v);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w-padR, y); ctx.stroke();
+    ctx.fillText(de(v.toFixed(1)), 4, y+4);
+  }
+  ctx.strokeStyle = "#d9b45c"; ctx.lineWidth = 2; ctx.beginPath();
+  pts.forEach((p,i) => { const x=X(i), y=Y(p.value); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  ctx.stroke();
+  ctx.fillStyle = "#f8e7ae";
+  pts.forEach((p,i) => { ctx.beginPath(); ctx.arc(X(i), Y(p.value), 3, 0, Math.PI*2); ctx.fill(); });
+  ctx.fillStyle = "#8d93b8"; ctx.textAlign = "center";
+  const step = Math.max(1, Math.ceil(pts.length/6));
+  pts.forEach((p,i) => { if(i%step===0 || i===pts.length-1) ctx.fillText(p.label, X(i), h-8); });
+  ctx.textAlign = "left";
+}
+
+/* =========================================================================
+   TAB 4: Training
+   ========================================================================= */
+const TRAINING = [
+  { gruppe:"Stellung & Haltung", tipps:[
+    { m:"Stand schulterbreit und mittig", e:"Beide Füße flach auf dem Boden, Gewicht gleichmäßig auf beiden Beinen, Hüfte leicht nach vorn. Aus dieser Position korrigierst du später den Anschlagpunkt, indem du die Füße drehst oder verschiebst, niemals mit der Waffe." },
+    { m:"Linke Hand als Handteller", e:"Die Waffe liegt flach auf dem geöffneten Handteller oder der Faust, der Ellenbogen stützt sich seitlich auf Hüfte oder Bauchdecke ab. So trägt das Skelett die Waffe, kaum Muskelkraft. Wer mit Muskelanspannung hält, zittert zwangsläufig." },
+    { m:"Wangenauflage konstant", e:"Die Wangenknochenpartie liegt bei jedem Schuss exakt gleich am Schaft. Ein wandernder Kopf verändert die Sehachse und zeigt sich vor allem als vertikale Streuung." }
+  ]},
+  { gruppe:"Atmung & Anschlagpunkt", tipps:[
+    { m:"Erst Stellung, dann Scheibe", e:"Zuerst den Anschlag komplett aufbauen, dann den ganzen Körper so ausrichten, dass das Diopterbild ohne Verdrehen auf der Scheibenmitte steht. Der Körper folgt der Waffe, nie umgekehrt: sonst schießt du gegen deinen Anschlagpunkt." },
+    { m:"Atempause nutzen", e:"Nach dem Ausatmen entsteht eine natürliche Atempause von wenigen Sekunden mit maximaler Ruhe. Genau in diesem Fenster löst du. Wer einatmet, presst oder während der Bewegung abdrückt, produziert Vertikalschüsse." },
+    { m:"Das Haltebild akzeptieren", e:"Das Bild wandert immer leicht, das ist Physiologie, kein Fehler. Ziel ist ein kleines, ruhiges Haltefeld um die Mitte, kein totes Stillstehen. Wer auf die 10.9 wartet, verkrampft und verreißt." }
+  ]},
+  { gruppe:"Schussauslösung", tipps:[
+    { m:"Durchdrücken statt ziehen", e:"Gleicher, langsamer Druckaufbau am Abzug bis zum Bruch, ohne Ruck. Der Überriss im letzten Moment ist die häufigste Ursache für Querschläger, vor allem nach links beim Rechtshänder." },
+    { m:"Nachhalten 1-2 Sekunden", e:"Nach dem Bruch das Haltebild weiter halten, bevor die Waffe zurückgesenkt wird. Wer sofort absenkt, reißt den Schuss unbewusst mit und die Auswertung sagt dir nicht mehr, ob der Abdruck sauber war." },
+    { m:"Nur der Zeigefinger arbeitet", e:"Der Zeigefinger baut den Druck auf, die restliche Hand bleibt passiv. Kein zweites Antippen, kein Nachhelfen mit Daumen oder Handballen." }
+  ]},
+  { gruppe:"Mentales Training", tipps:[
+    { m:"Prozess vor Ergebnis", e:"Während des Schusses denkst du nur an Haltung, Atempause und Abdruck, nie an die Ringzahl. Das Ergebnis ist die Konsequenz eines sauberen Prozesses, nicht dessen Vorgabe." },
+    { m:"Fester Schussablauf", e:"Immer die gleiche Abfolge: Stellung prüfen, anlegen, Atempause, Abdruck, Nachhalten. Der eingehaltene Rhythmus stabilisiert unter Druck besser als jede Extra-Konzentration." },
+    { m:"Fehler als Daten", e:"Nach jedem Training kurz notieren, was auffiel: Stimmung, Kondition, Auffälligkeiten im Schussbild. Muster im Schießbuch sind korrigierbar, vage Erinnerungen nicht." }
+  ]},
+  { gruppe:"Ausrüstung & Einstellung", tipps:[
+    { m:"Korn schärfer als Scheibe", e:"Beim Diopter/Korn-Visier fokussiert das Auge das Korn, die Scheibe darf leicht verschwommen bleiben. Ist die Scheibe schärfer als das Korn, ist die Visierlinie nicht reproduzierbar. Blende sauber halten, bei trübem Licht hellen Filter testen." },
+    { m:"Jacke, Schuh, Einstellung konstant", e:"Jacke, Hose und Schuh werden immer gleich geschnürt und eingestellt. Kontrolliere deine Einstellungen, damit ein verändertes Gefühl nicht an zufällig gelockerter Ausrüstung liegt." },
+    { m:"Nur eine Änderung pro Training", e:"Diopter, Stellung, Filter oder Ablauf: pro Trainingseinheit wird maximal eine Sache geändert. Sonst weißt du hinterher nie, was geholfen oder geschadet hat." }
+  ]},
+  { gruppe:"Typische Fehler & Korrekturen", tipps:[
+    { m:"Querschläger (horizontal)", e:"Meist ein Abzugsproblem: Überriss oder zu fester Griff mit der rechten Hand. Abdruck verlangsamen, Griffdruck bewusst lösen, erst danach an Diopter-Korrektur denken." },
+    { m:"Vertikale Streuung", e:"Zeigt meist auf schwankenden Atemzeitpunkt oder nicht stimmenden Anschlagpunkt: Fußposition und Körperausrichtung prüfen, Wangenauflage kontrollieren, Atempause konstant halten." },
+    { m:"Diopter nur nach Muster korrigieren", e:"Erst nach mehreren Schüssen am gleichen Punkt eine Korrektur am Diopter vornehmen, nicht nach jedem Einzelschuss. Streuung gehört dazu, wer jeden Ausreißer korrigiert, jagt dem Zufall hinterher." }
+  ]}
+];
+const PROGRAMME = [
+  { name:"Trockentraining 15 Min", e:"Luftgewehr ohne Schuss: Anschlag aufbauen, das Haltebild 20-30 Sekunden halten, absetzen, wiederholen. Dazu Kopfposition vor dem Spiegel prüfen. Trockenüben ist beim Luftgewehr kostenlos und zeigt Haltungsfehler ohne Müdigkeit." },
+  { name:"Serie ohne Scheibenkontrolle", e:"10 Schüsse schießen, nach jedem Schuss den Prozess bewerten (Stellung, Atempause, Abdruck, Nachhalten) und erst danach auf die Anzeige schauen. Entkoppelt den Abdruck vom Ergebnis und entlarvt Überriss." },
+  { name:"Serie mit festem Rhythmus", e:"Vorgegebene Zeit pro Schuss (45-60 Sekunden): Stellung, Atem_pause, Abdruck, Nachhalten bewusst im Zeitfenster durchziehen. Trainiert den Wettkampfrhythmus und verhindert Hetzen wie Grübeln zwischen den Schüssen." }
+];
+function renderTraining(){
+  const acc = $("#train-accordion");
+  TRAINING.forEach(g => {
+    const item = document.createElement("div");
+    item.className = "acc-item";
+    item.innerHTML = `
+      <button class="acc-head" aria-expanded="false">
+        <span>${esc(g.gruppe)}</span>
+        <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,6 15,12 9,18"/></svg>
+      </button>
+      <div class="acc-body">${g.tipps.map(t =>
+        `<div class="tip"><div class="merksatz">${esc(t.m)}</div><p>${esc(t.e)}</p></div>`).join("")}</div>`;
+    item.querySelector(".acc-head").addEventListener("click", () => {
+      const open = item.classList.toggle("open");
+      item.querySelector(".acc-head").setAttribute("aria-expanded", open);
+    });
+    acc.appendChild(item);
+  });
+  $("#train-programs").innerHTML = PROGRAMME.map(p =>
+    `<div class="tip"><div class="merksatz">${esc(p.name)}</div><p>${esc(p.e)}</p></div>`).join("");
+}
+
+/* =========================================================================
+   Export / Import
+   ========================================================================= */
+function download(filename, blob){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("#btn-settings").addEventListener("click", openSettingsModal);
+$("#btn-save-settings").addEventListener("click", () => {
+  saveSettings({ url: $("#set-url").value.trim() || DEF_SETTINGS.url,
+                 model: $("#set-model").value.trim(), key: $("#set-key").value.trim() });
+  $("#settings-overlay").classList.remove("show");
+  status("Einstellungen gespeichert.", "ok");
+});
+$("#btn-export-json").addEventListener("click", async () => {
+  const entries = await dbAll();
+  const out = [];
+  for(const e of entries){
+    const o = Object.assign({}, e);
+    o.foto = e.foto ? await blobToDataURL(e.foto) : null;
+    o.thumb = null;
+    delete o.id;
+    out.push(o);
+  }
+  const bosse = localStorage.getItem("sb_bosse") || "[]";
+  const duelle = localStorage.getItem("sb_duell_history") || "[]";
+  download("schiessbuch-export.json", new Blob([JSON.stringify({app:"schiessbuch-10m", daten:out, bosse:JSON.parse(bosse), duelle:JSON.parse(duelle)}, null, 1)], {type:"application/json"}));
+});
+$("#btn-export-csv").addEventListener("click", async () => {
+  const entries = (await dbAll()).slice().reverse();
+  const rows = ["datum;uhrzeit;schiuss_nr;wert"];
+  entries.forEach(e => {
+    (e.schuesse||[]).forEach((v, i) => { rows.push([e.datum, fmtTime(e.ts), i+1, de(v)].join(";")); });
+  });
+  download("schiessbuch-werte.csv", new Blob(["\ufeff" + rows.join("\n")], {type:"text/csv;charset=utf-8"}));
+});
+$("#btn-import-json").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if(!f) return;
+  try{
+    const txt = await f.text();
+    const obj = JSON.parse(txt);
+    const daten = Array.isArray(obj) ? obj : (obj.daten || []);
+    if(obj.bosse) localStorage.setItem("sb_bosse", JSON.stringify(obj.bosse));
+    if(obj.duelle) localStorage.setItem("sb_duell_history", JSON.stringify(obj.duelle));
+    let n = 0;
+    for(const d of daten){
+      if(!d || !Array.isArray(d.schuesse)) continue;
+      const schuesse = d.schuesse.map(num).filter(v => !isNaN(v));
+      const entry = {
+        datum: d.datum || todayISO(), schuesse,
+        ringe: Math.round(schuesse.reduce((a,b)=>a+b,0)*1000)/1000,
+        notiz: d.notiz || "", ts: d.ts || Date.now(),
+        duell: !!d.duell, foto: null, thumb: null
+      };
+      if(typeof d.foto === "string" && d.foto.startsWith("data:")) entry.foto = await dataURLtoBlob(d.foto);
+      await dbAdd(entry); n++;
+    }
+    status(n + " Einträge importiert.", "ok");
+    if($("#tab-buch").classList.contains("active")) renderBuch();
+  }catch(err){
+    status("Import fehlgeschlagen: " + err.message, "err");
+  }
+});
+
+/* =========================================================================
+   TAB 5: Duell – Datenschicht
+   Bosse in localStorage, aktuelles Duell persistiert für Reload/Screen-Lock.
+   WICHTIG: Nerventyp wird beim Start zufällig vergeben und NIEMALS angezeigt.
+   Alle 40 Gegnerschüsse + Timings werden einmalig beim Start festgelegt.
+   ========================================================================= */
+const BOSS_COLORS = ["#e6c473","#7fd8a0","#7aa7ff","#e06c6c","#c48ae0","#e0a45c"];
+const TYPE_NAMES = { gleich:"Gleichmacher", frueh:"Frühstarter", spat:"Aufsteiger" };
+
+const loadBosses = () => { try{ return JSON.parse(localStorage.getItem("sb_bosse") || "[]"); }catch(e){ return []; } };
+const saveBosses = b => localStorage.setItem("sb_bosse", JSON.stringify(b));
+const loadHistory = () => { try{ return JSON.parse(localStorage.getItem("sb_duell_history") || "[]"); }catch(e){ return []; } };
+const saveHistory = h => localStorage.setItem("sb_duell_history", JSON.stringify(h));
+const loadActive = () => { try{ return JSON.parse(localStorage.getItem("sb_duell_active") || "null"); }catch(e){ return null; } };
+const saveActive = a => localStorage.setItem("sb_duell_active", JSON.stringify(a));
+const clearActive = () => localStorage.removeItem("sb_duell_active");
+let duellMuted = localStorage.getItem("sb_duell_muted") === "1";
+
+/* 40 Werte aus einer Basis-Seihe bauen: <40er Basis wird pro 10er-Block neu gemischt durchlaufen */
+function build40(baseVals){
+  const out = [];
+  const blocks = Math.ceil(40 / Math.max(1, baseVals.length));
+  for(let b = 0; b < blocks && out.length < 40; b++){
+    const blk = shuffle(baseVals.slice());
+    while(blk.length && out.length < 40) out.push(blk.shift());
+  }
+  return out.slice(0, 40);
+}
+/* Generierte 40 Schüsse – wie auf dem echten Zielgerät: DEZIMALE Einzelwerte in 0,1-Schritten,
+   Mittelwert ≈ Ziel-Schnitt. Die Liga zählt jeden Wert per ABRUNDUNG auf volle Ringe:
+   9,4 -> 9 Ringe, 9,8 -> 9 Ringe, 10,2 -> 10 Ringe.
+   Ein Ziel-Schnitt 9,55 landet dadurch bei ~365–370 vollen Ringen.
+   Die Streuung wächst, je weiter der Schnitt unter 10,9 liegt. */
+function generate40(schnitt){
+  const sd = clamp(0.3 + (10.9 - schnitt) * 0.5, 0.3, 2.2);
+  const out = [];
+  for(let i = 0; i < 40; i++){
+    /* Summe aus drei Gleichverteilten ≈ Glockenkurve, Mittelwert 0 */
+    const noise = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+    const v = schnitt + noise * sd;
+    out.push(clamp(round1(v), 6, 10.9));
+  }
+  return out;
+}
+/* Nerventyp WÜRFELN + einmalig anwenden (keine Rücksprache mit Spielstand!) */
+function applyType(shots, typ){
+  if(typ === "gleich") return shots.slice();
+  const sign = (typ === "frueh") ? -1 : 1;
+  return shots.map((v, i) => {
+    if(i < 20) return v;                          /* erste Hälfte unverändert */
+    /* Verschiebung auf der Dezimalskala (±0,5 Ringe) – kippt nur Werte über die Ganzzahl-Grenze */
+    return clamp(round1(v + sign * 0.5), 0, 10.9);
+  });
+}
+async function createOpponentShots(boss){
+  let base;
+  if(boss.source.startsWith("eintrag:")){
+    const id = parseInt(boss.source.split(":")[1], 10);
+    const entry = await dbGet(id);
+    if(!entry || !entry.schuesse || !entry.schuesse.length){
+      throw new Error("Basis-Eintrag dieses Gegners wurde nicht mehr gefunden. Bitte Gegner löschen und neu anlegen.");
+    }
+    base = entry.schuesse.map(num).filter(v => !isNaN(v));   /* Liga: Abrundung passiert bei der Wertung */
+  }else{
+    base = generate40(num(boss.schnitt) || 10);
+  }
+  const r = Math.random();
+  const typ = r < 0.6 ? "gleich" : (r < 0.8 ? "frueh" : "spat");
+  const shots = applyType(build40(base), typ);
+  /* Timings: Basisdauer ±15 %, je Schuss 45–90 s – einmalig festlegen */
+  const durations = shots.map(() => clamp(Math.round(boss.rhythm * (1 + (Math.random() * 0.3 - 0.15))), 45, 90));
+  const cum = []; let t = 0;
+  durations.forEach(d => { t += d; cum.push(t); });
+  return { shots, durations, cum, typ };
+}
+
+/* ---------------- Bosse-UI ---------------- */
+let bossColorSel = BOSS_COLORS[0];
+$("#btn-new-boss").addEventListener("click", async () => {
+  $("#boss-name").value = "";
+  $("#boss-rhythm").value = "60";
+  $("#boss-schnitt").value = "10,0";
+  $("#boss-gen-wrap").style.display = "none";
+  bossColorSel = BOSS_COLORS[Math.floor(Math.random() * BOSS_COLORS.length)];
+  renderSwatches();
+  const entries = await dbAll();
+  const sel = $("#boss-source");
+  sel.innerHTML = "";
+  entries.forEach(e => {
+    const o = document.createElement("option");
+    o.value = "eintrag:" + e.id;
+    const avg = e.schuesse && e.schuesse.length ? (e.ringe / e.schuesse.length) : 0;
+    o.textContent = fmtDate(e.datum) + " · " + (e.schuesse ? e.schuesse.length : 0) + " Schüsse · Ø " + de(avg.toFixed(2)) + (e.duell ? " (Duell)" : "");
+    sel.appendChild(o);
+  });
+  const gen = document.createElement("option");
+  gen.value = "generiert"; gen.textContent = "Gegner generieren (Ziel-Schnitt eingeben)";
+  sel.appendChild(gen);
+  sel.value = entries.length ? entries[0].id ? "eintrag:" + entries[0].id : "generiert" : "generiert";
+  sel.value = entries.length ? "eintrag:" + entries[0].id : "generiert";
+  $("#boss-gen-wrap").style.display = sel.value === "generiert" ? "block" : "none";
+  $("#boss-overlay").classList.add("show");
+});
+$("#boss-source").addEventListener("change", e => {
+  $("#boss-gen-wrap").style.display = e.target.value === "generiert" ? "block" : "none";
+});
+document.querySelectorAll(".rhythm-preset").forEach(b =>
+  b.addEventListener("click", () => { $("#boss-rhythm").value = b.dataset.r; }));
+function renderSwatches(){
+  const wrap = $("#boss-swatches");
+  wrap.innerHTML = "";
+  BOSS_COLORS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "swatch" + (c === bossColorSel ? " sel" : "");
+    b.style.background = c; b.style.color = c;
+    b.addEventListener("click", () => { bossColorSel = c; renderSwatches(); });
+    wrap.appendChild(b);
+  });
+}
+$("#btn-save-boss").addEventListener("click", () => {
+  const name = $("#boss-name").value.trim();
+  if(!name){ alert("Bitte einen Namen eingeben."); return; }
+  const rhythm = clamp(parseInt($("#boss-rhythm").value, 10) || 60, 30, 120);
+  const source = $("#boss-source").value;
+  const bosses = loadBosses();
+  const boss = {
+    id: "b" + Date.now(),
+    name, color: bossColorSel, source, rhythm,
+    schnitt: source === "generiert" ? ($("#boss-schnitt").value.trim() || "10,0") : "",
+    w: 0, l: 0, d: 0
+  };
+  bosses.push(boss);
+  saveBosses(bosses);
+  $("#boss-overlay").classList.remove("show");
+  renderDuellHome();
+});
+
+/* ---------------- Duell-Home ---------------- */
+function renderDuellHome(){
+  const bosses = loadBosses();
+  const list = $("#boss-list");
+  list.innerHTML = bosses.length ? "" : '<div class="empty">Noch keine Gegner.<br>Lege einen Gegner an – z. B. aus einem deiner eigenen Ergebnisse.</div>';
+  bosses.forEach(b => {
+    const item = document.createElement("div");
+    item.className = "boss-item";
+    item.style.setProperty("--opp", b.color);
+    const initials = b.name.trim().slice(0, 2).toUpperCase();
+    item.innerHTML = `
+      <div class="boss-avatar" style="--opp:${b.color}">${esc(initials)}</div>
+      <div class="boss-info">
+        <div class="boss-name">${esc(b.name)}</div>
+        <div class="boss-record">Rhythmus ${b.rhythm}s · Bilanz ${b.w}:${b.l}${b.d ? " · " + b.d + " U" : ""}</div>
+      </div>`;
+    const start = document.createElement("button");
+    start.className = "btn small"; start.textContent = "Duell";
+    start.addEventListener("click", () => startDuell(b.id));
+    const del = document.createElement("button");
+    del.className = "btn small danger"; del.textContent = "×";
+    del.addEventListener("click", () => {
+      if(confirm("Gegner „" + b.name + "“ inkl. Bilanz löschen?")){
+        saveBosses(loadBosses().filter(x => x.id !== b.id));
+        renderDuellHome();
+      }
+    });
+    item.appendChild(start); item.appendChild(del);
+    list.appendChild(item);
+  });
+  /* Verlauf */
+  const hist = loadHistory();
+  $("#duell-history").innerHTML = hist.length ? "" : '<div class="empty">Noch keine Duelle gefochten.</div>';
+  hist.slice(0, 20).forEach(h => {
+    const row = document.createElement("div");
+    row.className = "hist-row";
+    const res = h.your > h.opp ? "w" : (h.your < h.opp ? "l" : "d");
+    const resTxt = h.your > h.opp ? "SIEG" : (h.your < h.opp ? "NIEDERLAGE" : "UNENTSCHIEDEN");
+    row.innerHTML = `
+      <span class="res ${res}">${resTxt}</span>
+      <span class="led">${de(Math.round(h.your))} : ${de(Math.round(h.opp))}</span>
+      <span class="muted" style="flex:1">vs. ${esc(h.bossName)} · ${fmtDate(h.datum)} · Typ: ${TYPE_NAMES[h.typ]}</span>`;
+    $("#duell-history").appendChild(row);
+  });
+  /* Hinweis auf fortsetzbares Duell */
+  const act = loadActive();
+  $("#duell-resume").className = "status" + (act ? " info show" : "");
+  if(act) $("#duell-resume").textContent = "Ein Duell gegen „" + act.bossName + "“ ist offen – im Duell-Tab fortsetzen.";
+}
+
+/* Duell-Verlauf komplett löschen */
+$("#btn-clear-history").addEventListener("click", () => {
+  if(!loadHistory().length){ alert("Der Duell-Verlauf ist bereits leer."); return; }
+  if(confirm("Wirklich den gesamten Duell-Verlauf löschen? (Die Bilanz der einzelnen Gegner bleibt erhalten.)")){
+    saveHistory([]);
+    renderDuellHome();
+    status("Duell-Verlauf gelöscht.", "ok");
+    setTimeout(() => status("", ""), 2500);
+  }
+});
+
+/* ---------------- Duell starten: alles einmalig festlegen ---------------- */
+let liveTick = null;
+async function startDuell(bossId){
+  const boss = loadBosses().find(b => b.id === bossId);
+  if(!boss) return;
+  if(loadActive()){
+    if(!confirm("Es läuft bereits ein offenes Duell. Startet ein neues – das alte verworfen?")) return;
+  }
+  try{
+    const opp = await createOpponentShots(boss);
+    const state = {
+      bossId: boss.id, bossName: boss.name, color: boss.color, rhythm: boss.rhythm,
+      typ: opp.typ, shots: opp.shots, durations: opp.durations, cum: opp.cum,
+      startedAt: Date.now(), pausedAt: null, pausedTotal: 0, phase: "live"
+    };
+    saveActive(state);
+    enterLive();
+  }catch(err){
+    alert(err.message);
+  }
+}
+
+/* ---------------- Live-Phase: Meyton-Display ---------------- */
+function duellElapsed(state){
+  const now = state.pausedAt || Date.now();
+  return (now - state.startedAt - state.pausedTotal) / 1000;
+}
+function enterLive(){
+  showTab("duell");
+  duellPhase("live");
+  const state = loadActive();
+  if(!state){ return; }
+  document.documentElement.style.setProperty("--opp", state.color);
+  $("#duell-live").innerHTML = `
+    <div class="card">
+      <h2>Duell gegen ${esc(state.bossName)}</h2>
+      <div class="duell-board">
+        <div class="board-col opp">
+          <h3>${esc(state.bossName)}</h3>
+          <div class="big-score led" id="opp-last">–</div>
+          <div class="mid-score led" id="opp-sum">0,0</div>
+          <div class="muted"><span id="opp-count">0</span> / 40 Schüsse</div>
+          <div class="dots" id="opp-dots"></div>
+        </div>
+        <div class="board-col">
+          <h3>Dein Wettkampf</h3>
+          <div class="big-score led" id="your-timer" style="font-size:34px; color:var(--muted); text-shadow:none;">00:00</div>
+          <p class="muted">Schieße deinen Wettkampf in Ruhe.<br>Dein Ergebnis trägst du am Ende ein.</p>
+        </div>
+      </div>
+      <div class="status info show" id="live-pause-hint" style="display:none">Pausiert – echtes Training geht vor.</div>
+      <button class="btn secondary" id="btn-pause">${state.pausedAt ? "Fortsetzen" : "Pausieren"}</button>
+      <button class="btn" id="btn-early">Ergebnis jetzt eintragen</button>
+      <button class="btn secondary" id="btn-abort">Duell abbrechen</button>
+      <button class="btn secondary small" id="btn-mute">${duellMuted ? "Ton: aus" : "Ton: an"}</button>
+    </div>`;
+  const dotsWrap = $("#opp-dots");
+  dotsWrap.innerHTML = "";
+  for(let s = 0; s < 4; s++){
+    const box = document.createElement("div");
+    box.className = "dot-series";
+    const lab = document.createElement("div");
+    lab.className = "ds-label"; lab.textContent = "Serie " + (s + 1);
+    const sumEl = document.createElement("div");
+    sumEl.className = "ds-sum"; sumEl.id = "ds-sum-" + s; sumEl.textContent = "–";
+    const grid = document.createElement("div");
+    grid.className = "ds-dots";
+    for(let i = 0; i < 10; i++){
+      const d = document.createElement("div");
+      d.className = "dot"; grid.appendChild(d);
+    }
+    box.appendChild(lab); box.appendChild(sumEl); box.appendChild(grid);
+    dotsWrap.appendChild(box);
+  }
+  $("#btn-pause").addEventListener("click", togglePause);
+  $("#btn-early").addEventListener("click", earlyFinish);
+  $("#btn-abort").addEventListener("click", () => {
+    if(confirm("Duell wirklich abbrechen? Der Gegner-Verlauf verwirft.")){ clearActive(); stopTick(); enterHome(); }
+  });
+  $("#btn-mute").addEventListener("click", () => {
+    duellMuted = !duellMuted;
+    localStorage.setItem("sb_duell_muted", duellMuted ? "1" : "0");
+    $("#btn-mute").textContent = duellMuted ? "Ton: aus" : "Ton: an";
+  });
+  startTick();
+}
+function togglePause(){
+  const state = loadActive();
+  if(!state) return;
+  if(!state.pausedAt){
+    state.pausedAt = Date.now();
+    saveActive(state);
+    $("#btn-pause").textContent = "Fortsetzen";
+    $("#live-pause-hint").style.display = "block";
+  }else{
+    if(!confirm("Duell fortsetzen?")) return;
+    state.pausedTotal += Date.now() - state.pausedAt;
+    state.pausedAt = null;
+    saveActive(state);
+    $("#btn-pause").textContent = "Pausieren";
+    $("#live-pause-hint").style.display = "none";
+  }
+}
+function earlyFinish(){
+  const state = loadActive();
+  if(!state) return;
+  const shown = state.cum.filter(t => t <= duellElapsed(state)).length;
+  if(shown < 40 && !confirm("Der Gegner hat erst " + shown + " von 40 Schüssen. Trotzdem eintragen?")) return;
+  state.phase = "input";
+  saveActive(state);
+  stopTick();
+  enterInput();
+}
+/* Tick auf Date.now()-Differenzen: robust gegen Drosselung, Lock & Reload */
+function startTick(){
+  stopTick();
+  liveTick = setInterval(() => {
+    const state = loadActive();
+    if(!state || state.phase !== "live"){ stopTick(); return; }
+    const el = duellElapsed(state);
+    let shown = 0;
+    while(shown < 40 && state.cum[shown] <= el) shown++;
+    updateLiveBoard(state, shown);
+    if(shown >= 40){
+      state.phase = "input";
+      saveActive(state);
+      stopTick();
+      setTimeout(enterInput, 700);
+    }
+  }, 250);
+}
+function stopTick(){ if(liveTick){ clearInterval(liveTick); liveTick = null; } }
+function updateLiveBoard(state, shown){
+  const last = $("#opp-last");
+  if(!last) return;
+  const sum = state.shots.slice(0, shown).reduce((a,b)=>a+ringVal(b), 0);   /* Liga: volle Ringe */
+  if(last.textContent !== (shown ? de(shown === 1 ? state.shots[0] : state.shots[shown-1]) : "–")){
+    last.textContent = shown ? de(state.shots[shown-1]) : "–";
+    last.classList.remove("flash");
+    void last.offsetWidth;             /* Animation neu triggern */
+    last.classList.add("flash");
+    if(shown > 0) blip();
+  }
+  $("#opp-sum").textContent = de(sum);
+  $("#opp-count").textContent = shown;
+  $("#your-timer").textContent = fmtSec(duellElapsed(state));
+  const dots = document.querySelectorAll("#opp-dots .dot");
+  dots.forEach((d, i) => d.classList.toggle("on", i < shown));
+  /* Ergebnis je 10er-Serie (Serie 1–4) einblenden */
+  for(let s = 0; s < 4; s++){
+    const el = document.getElementById("ds-sum-" + s);
+    if(!el) continue;
+    const from = s * 10, to = Math.min(shown, from + 10);
+    let part = 0;
+    for(let i = from; i < to; i++) part += ringVal(state.shots[i] || 0);
+    el.textContent = shown > from ? String(part) : "–";
+  }
+}
+/* kurzer Blip per Web Audio, stummschaltbar */
+let audioCtx = null;
+function blip(){
+  if(duellMuted) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "square"; o.frequency.value = 880;
+    g.gain.value = 0.035;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+    o.stop(audioCtx.currentTime + 0.07);
+  }catch(e){ /* Ton ist optional */ }
+}
+function duellPhase(name){
+  ["home","live","input","end"].forEach(p => {
+    $("#duell-" + p).classList.toggle("active", p === name);
+  });
+}
+function enterHome(){
+  stopTick();
+  document.documentElement.style.removeProperty("--opp");
+  duellPhase("home");
+  renderDuellHome();
+}
+
+/* =========================================================================
+   Duell – Phase 3: Ergebnis-Eingabe (erst ganz am Ende)
+   ========================================================================= */
+const seriesReal = [null, null, null, null];   /* true wenn manuell/Foto, false = geschätzt */
+let seriesPhotoInput = null;
+
+function enterInput(){
+  showTab("duell");
+  duellPhase("input");
+  const state = loadActive();
+  if(!state){ enterHome(); return; }
+  document.documentElement.style.setProperty("--opp", state.color);
+  const el = duellElapsed(state);
+  const shown = state.phase === "input" && $("#opp-count") ? undefined : undefined;
+  const oppShown = state.cum.filter(t => t <= el).length || state.shots.length;
+  const oppSum = state.shots.slice(0, oppShown).reduce((a,b)=>a+ringVal(b), 0);   /* Liga: volle Ringe */
+
+  $("#duell-input").innerHTML = `
+    <div class="card">
+      <h2>Dein Ergebnis</h2>
+      <p class="muted">Gegner ${esc(state.bossName)}: ${oppShown} Schüsse · Summe ${Math.round(oppSum)} · Ø ${de((oppShown ? oppSum/oppShown : 0).toFixed(2))} — eingefroren.</p>
+      <label class="field" for="in-own-total">Gesamtergebnis in vollen Ringen (Pflicht, 40 Schüsse · max. 400)</label>
+      <input id="in-own-total" type="text" inputmode="numeric" class="led" placeholder="386" style="font-size:20px; text-align:center;">
+      <label class="field">Deine Serien (optional) – Summe je 10 Schüsse oder Foto</label>
+      <div id="series-rows"></div>
+      <div id="duell-input-status" class="status"></div>
+      <p class="muted" id="series-hint" style="margin-top:8px">Wenn du nur die Summe einträgst, werden die Schüsse intern gleichmäßig verteilt (Trend-Kommentar entfällt dann).</p>
+      <button class="btn" id="btn-duell-finish">Duell abschließen</button>
+      <button class="btn secondary" id="btn-duell-discard">Duell verwerfen</button>
+    </div>`;
+
+  /* Serien-Zeilen bauen */
+  const rows = $("#series-rows");
+  rows.innerHTML = "";
+  for(let i = 0; i < 4; i++){
+    const row = document.createElement("div");
+    row.className = "series-row";
+    row.innerHTML = `<label>Serie ${i+1}</label>
+      <input type="text" inputmode="numeric" class="led duell-series" placeholder="z. B. 96">
+      <button class="btn secondary small series-photo-btn" data-s="${i}">Foto</button>`;
+    rows.appendChild(row);
+  }
+  rows.querySelectorAll(".duell-series").forEach(inp =>
+    inp.addEventListener("input", checkSeries));
+  rows.querySelectorAll(".series-photo-btn").forEach(b =>
+    b.addEventListener("click", () => openSeriesPhoto(parseInt(b.dataset.s, 10))));
+  $("#in-own-total").addEventListener("input", checkSeries);
+  $("#btn-duell-finish").addEventListener("click", finishDuell);
+  $("#btn-duell-discard").addEventListener("click", () => {
+    if(confirm("Duell verwerfen? Es wird nichts gespeichert.")){
+      clearActive(); enterHome();
+    }
+  });
+
+  /* ein gemeinsamer, versteckter Datei-Input für Serien-Fotos */
+  seriesPhotoInput = document.createElement("input");
+  seriesPhotoInput.type = "file"; seriesPhotoInput.accept = "image/*"; seriesPhotoInput.capture = "environment";
+  seriesPhotoInput.hidden = true;
+  document.body.appendChild(seriesPhotoInput);
+}
+function openSeriesPhoto(idx){
+  seriesPhotoInput.onchange = async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    const st = $("#duell-input-status");
+    st.className = "status info show";
+    st.textContent = "Serie " + (idx+1) + ": Foto wird per KI ausgewertet…";
+    try{
+      const jpeg = await downscale(f, 1024);
+      const dataUrl = await blobToDataURL(jpeg);
+      const r = await callVision(dataUrl);
+      const inp = document.querySelectorAll("#series-rows .duell-series")[idx];
+      if(r.schuesse.length){
+        const sumFull = r.schuesse.reduce((a,b)=>a + Math.round(b), 0);   /* Liga: volle Ringe */
+        inp.value = String(sumFull);
+        seriesReal[idx] = true;
+        st.className = "status ok show";
+        st.textContent = "Serie " + (idx+1) + " übernommen (" + r.schuesse.length + " Werte) – bitte prüfen.";
+      }else{
+        st.className = "status err show";
+        st.textContent = "Keine Werte erkannt – bitte manuell eintragen.";
+      }
+      checkSeries();
+    }catch(err){
+      st.className = "status err show";
+      st.textContent = "Foto-Erkennung fehlgeschlagen: " + err.message + " – manuell eintragen.";
+    }
+  };
+  seriesPhotoInput.click();
+}
+function readSeriesInputs(){
+  return Array.from(document.querySelectorAll("#series-rows .duell-series"))
+    .map(i => { const v = num(i.value.trim()); return isNaN(v) ? null : v; });
+}
+function checkSeries(){
+  const total = num($("#in-own-total").value.trim());
+  const serien = readSeriesInputs();
+  const filled = serien.filter(v => v !== null);
+  const el = $("#series-hint");
+  if(!isNaN(total) && filled.length === 4){
+    const s = filled.reduce((a,b)=>a + Math.round(b), 0);   /* Liga: volle Ringe */
+    const t = Math.round(total);
+    const mismatch = s !== t;
+    el.textContent = mismatch
+      ? "Achtung: Die 4 Serien ergeben " + s + ", das Gesamtergebnis lautet " + t + "."
+      : "Serien-Summe passt zum Gesamtergebnis.";
+    el.style.color = mismatch ? "var(--danger)" : "var(--ok)";
+  }
+}
+/* 40 Werte in vollen Ringen (Liga), deren Summe exakt total ergibt */
+function simulate40(total){
+  total = clamp(Math.round(total), 0, 400);
+  const base = total / 40;
+  const vals = [];
+  for(let i = 0; i < 40; i++){
+    const noise = (Math.random() + Math.random() - 1) * 1.4;
+    vals.push(clamp(Math.round(base + noise), 0, 10));
+  }
+  let diff = total - vals.reduce((a,b)=>a+b, 0);
+  let guard = 0;
+  while(diff !== 0 && guard++ < 4000){
+    const i = Math.floor(Math.random() * 40);
+    if(diff > 0 && vals[i] < 10){ vals[i]++; diff--; }
+    else if(diff < 0 && vals[i] > 0){ vals[i]--; diff++; }
+  }
+  return vals;
+}
+/* regelbasierter Trend-Kommentar zu 4 echten Serien-Summen */
+function trendComment(series){
+  if(!series) return null;
+  const parts = [];
+  let bi = 0;
+  series.forEach((v, i) => { if(v > series[bi]) bi = i; });
+  parts.push("Serie " + (bi+1) + " war die stärkste (" + series[bi] + ").");
+  for(let i = 1; i < 4; i++){
+    const drop = series[i-1] - series[i];
+    if(drop >= 1) parts.push("Serie " + (i+1) + " hat " + drop + " nachgegeben.");
+  }
+  const rise = series[3] - series[0];
+  if(rise >= 1) parts.push("Zum Ende hin + " + rise + " gegenüber Serie 1.");
+  return parts.join(" ");
+}
+
+/* =========================================================================
+   Duell – Phase 4: Endscreen
+   ========================================================================= */
+function finishDuell(){
+  const state = loadActive();
+  if(!state){ enterHome(); return; }
+  const total = clamp(Math.round(num($("#in-own-total").value.trim())), 0, 400);
+  if(isNaN(total) || total <= 0){ alert("Bitte ein Gesamtergebnis in vollen Ringen eintragen (z. B. 386, max. 400)."); return; }
+  let serien = readSeriesInputs();
+  const filled = serien.filter(v => v !== null).map(v => Math.round(v));
+  const allReal = filled.length === 4;
+  if(filled.length === 4){
+    const s = filled.reduce((a,b)=>a+b, 0);
+    if(s !== total){
+      if(!confirm("Serien-Summe (" + s + ") und Gesamtergebnis (" + total + ") stimmen nicht überein. Trotzdem speichern?")) return;
+    }
+  }
+  /* Gegner-Ergebnis: alle 40, bzw. wie viele beim frühen Eintragen erreicht waren */
+  const el = duellElapsed(state);
+  const oppShown = Math.max(state.cum.filter(t => t <= el).length, filled.length ? 40 : 0);
+  const oppCount = state.phase === "input" ? Math.min(40, Math.max(oppShown, 0)) : 40;
+  const oppTotal = state.shots.slice(0, oppCount).reduce((a,b)=>a+ringVal(b), 0);   /* Liga: volle Ringe */
+
+  const schuesse = allReal && filled.length === 4 ? simulate40(total) : simulate40(total);
+  const winner = total > oppTotal ? "w" : (total < oppTotal ? "l" : "d");
+
+  /* Endscreen bauen */
+  $("#duell-end").innerHTML = `
+    <div class="card" style="--opp:${state.color}">
+      <h2>Duell-Ende</h2>
+      <div class="duell-board">
+        <div class="board-col">
+          <h3>Du</h3>
+          <div class="big-score led gold-text" style="color:var(--gold-bright); text-shadow:0 0 20px rgba(230,196,115,.5);">${de(total)}</div>
+          <div class="mid-score led">${filled.length ? "40 Schüsse" : "40 Schüsse (geschätzt)"}</div>
+        </div>
+        <div class="board-col opp">
+          <h3>${esc(state.bossName)}</h3>
+          <div class="big-score led">${de(oppTotal)}</div>
+          <div class="mid-score led">${oppCount} Schüsse</div>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:17px; margin:14px 0 0;">
+        ${winner === "w" ? "<b style='color:var(--ok)'>SIEG</b>" : winner === "l" ? "<b style='color:var(--danger)'>NIEDERLAGE</b>" : "<b>UNENTSCHIEDEN</b>"}
+        · Differenz ${Math.abs(total - oppTotal)} Ringe
+      </p>
+      <p class="muted" style="text-align:center; margin-top:10px;">
+        Dein Gegner war heute ein <b style="color:var(--opp)">${TYPE_NAMES[state.typ]}</b>.
+        ${allReal ? "" : "<br>(Serienintern wurden geschätzt – kein Serien-Trend verfügbar.)"}
+      </p>
+      ${allReal ? `<div class="shot-chips" style="justify-content:center; margin-top:12px;">${filled.map((v,i)=>`<span class="chip${i === seriesBestIndex(filled) ? " top" : ""}">S${i+1}: ${de(v)}</span>`).join("")}</div>` : ""}
+      ${allReal ? `<p class="muted" style="text-align:center;">${esc(trendComment(filled) || "")}</p>` : ""}
+      <button class="btn" id="btn-duell-save">Duell speichern</button>
+      <button class="btn secondary" id="btn-duell-drop">Verwerfen</button>
+    </div>`;
+  duellPhase("end");
+  $("#btn-duell-save").addEventListener("click", async () => {
+    /* 1) als normaler Schießbuch-Eintrag */
+    await dbAdd({
+      datum: todayISO(), schuesse, ringe: total,
+      notiz: "Duell gegen " + state.bossName + ", 40 Schuss" + (allReal ? "" : " (Serien geschätzt)"),
+      foto: null, thumb: null, duell: true, ts: Date.now()
+    });
+    /* 2) Bosse-Bilanz */
+    const bosses = loadBosses();
+    const b = bosses.find(x => x.id === state.bossId);
+    if(b){
+      if(winner === "w") b.w++; else if(winner === "l") b.l++; else b.d++;
+      saveBosses(bosses);
+    }
+    /* 3) Duell-Verlauf */
+    const hist = loadHistory();
+    hist.unshift({
+      ts: Date.now(), datum: todayISO(), bossName: state.bossName, bossColor: state.color,
+      your: total, opp: oppTotal, typ: state.typ, series: allReal ? filled : null, result: winner
+    });
+    saveHistory(hist.slice(0, 100));
+    clearActive();
+    enterHome();
+    status("Duell gespeichert.", "ok");
+  });
+  $("#btn-duell-drop").addEventListener("click", () => {
+    if(confirm("Duell wirklich verwerfen?")){ clearActive(); enterHome(); }
+  });
+}
+function seriesBestIndex(series){
+  let bi = 0;
+  series.forEach((v, i) => { if(v > series[bi]) bi = i; });
+  return bi;
+}
+
+/* =========================================================================
+   PWA: Manifest (Data-URL) + Service Worker (inline)
+   ========================================================================= */
+function makeIcon(size){
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = size;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#05070f"; c.fillRect(0,0,size,size);
+  const cx = size/2;
+  for(let i=0;i<size/6;i++){
+    c.fillStyle = "rgba(236,231,218," + (0.2 + Math.random()*0.6) + ")";
+    c.fillRect(Math.random()*size, Math.random()*size, Math.max(1,size/256), Math.max(1,size/256));
+  }
+  c.strokeStyle = "#e6c473"; c.lineWidth = size/64;
+  c.beginPath(); c.arc(cx, cx, size*0.30, 0, Math.PI*2); c.stroke();
+  c.beginPath(); c.arc(cx, cx, size*0.18, 0, Math.PI*2); c.stroke();
+  c.fillStyle = "#e6c473";
+  c.beginPath(); c.arc(cx, cx, size*0.06, 0, Math.PI*2); c.fill();
+  return "data:image/png;base64," + cv.toDataURL("image/png").split(",")[1];
+}
+function initPWA(){
+  const manifest = {
+    name: "Schießbuch Luftgewehr 10m", short_name: "Schießbuch",
+    description: "Digitales Schießbuch mit KI-Auswertung und Duell-Modus",
+    start_url: location.href, scope: location.href.replace(/[^/]*$/, ""),
+    display: "standalone", background_color: "#05070f", theme_color: "#05070f",
+    icons: [
+      { src: makeIcon(192), sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: makeIcon(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  try{
+    document.getElementById("manifest-link").href = "data:application/manifest+json;base64," + b64(JSON.stringify(manifest));
+  }catch(e){ console.warn("Manifest:", e); }
+  if("serviceWorker" in navigator){
+    const swCode = [
+      "const C='schiessbuch-duell-v1';",
+      "self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.add('./')).catch(()=>{}));});",
+      "self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});",
+      "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res;}).catch(()=>caches.match('./'))));});"
+    ].join("\n");
+    try{
+      const swUrl = URL.createObjectURL(new Blob([swCode], {type:"text/javascript"}));
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }catch(e){ /* offline bleibt die App trotzdem vollständig nutzbar */ }
+  }
+}
+
+/* =========================================================================
+   Enhancer: Makeover-Extras
+   ========================================================================= */
+(function(){
+  const vib = ms => { if(navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} };
+  function countUp(el){
+    const txt = el.textContent.trim();
+    if(txt === "" || txt === "–") return;
+    const target = parseFloat(txt.replace(/\./g,"").replace(",","."));
+    if(isNaN(target)) return;
+    const dec = (txt.split(",")[1] || "").length;
+    const t0 = performance.now(), dur = 550;
+    (function step(t){
+      const p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+      const v = target * ease;
+      el.textContent = dec > 0 ? de(v.toFixed(dec)) : String(Math.round(v));
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = dec > 0 ? de(target.toFixed(dec)) : String(Math.round(target));
+    })(t0);
+  }
+  const _renderStat = window.renderStat;
+  window.renderStat = async function(){ await _renderStat(); document.querySelectorAll(".kpi .v").forEach(countUp); };
+  const _renderBuch = window.renderBuch;
+  window.renderBuch = async function(){
+    await _renderBuch();
+    document.querySelectorAll(".entry-item").forEach(it => {
+      const avgEl = it.querySelector(".avg"); if(!avgEl) return;
+      const v = parseFloat(avgEl.textContent.replace("Ø","").replace(",","."));
+      if(isNaN(v)) return;
+      const bar = document.createElement("div");
+      bar.className = "score-bar";
+      bar.style.width = Math.max(2, Math.min(100, (v - 8.5) / 2.2 * 100)) + "%";
+      it.appendChild(bar);
+    });
+  };
+  const _showDetail = window.showDetail;
+  window.showDetail = async function(id){
+    await _showDetail(id);
+    document.querySelectorAll("#detail-body .chip").forEach(ch => {
+      const v = parseFloat(ch.textContent.replace(/[^0-9,]/g, "").replace(",","."));
+      if(isNaN(v)) return;
+      if(v >= 10.9) ch.classList.add("z-max");
+      else if(v >= 10) ch.classList.add("z-ten");
+      else if(v < 9) ch.classList.add("z-low");
+    });
+  };
+  document.addEventListener("click", e => {
+    if(e.target.closest && e.target.closest("nav.bottom button")) vib(8);
+  });
+  $("#btn-save").addEventListener("click", () => vib([25, 30, 25]));
+})();
+
+/* =========================================================================
+   Start
+   ========================================================================= */
+(async function init(){
+  /* Dauerhafte Speicherung anfordern, damit der Browser Daten nicht automatisch verwirft */
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      const granted = await navigator.storage.persist();
+      console.log("Dauerhafte Speicherung:", granted ? " Ja" : " Nein (Browser lehnt ab)");
+    }
+  }catch(e){}
+  try{
+    await openDB();
+  }catch(e){
+    status("Der Browser hat die Datenbank nicht erlaubt (" + e.message + "). Öffne die Seite über einen lokalen Server (http://localhost) – dann bleiben alle Daten dauerhaft erhalten.", "err");
+  }
+  initPWA();
+  initStarfield();
+  initStartScreen();
+  renderTraining();
+  $("#in-datum").value = todayISO();
+  /* offenes Duell anbieten (Reload / Handy gesperrt) */
+  const act = loadActive();
+  if(act){
+    if(confirm("Gegner-Duell gegen „" + act.bossName + "“ fortsetzen?")){
+      $("#start-screen").classList.add("hidden");
+      enterLive();
+    }else{
+      clearActive();
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
