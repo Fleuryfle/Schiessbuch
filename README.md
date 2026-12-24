@@ -1,10 +1,4 @@
-# Schießbuch Luftgewehr 10m – GitHub-Pages-Setup
-
-## Einmalig veröffentlichen (nur für dich, ~10 Minuten)
-1. github.com → neues **öffentliches** Repo anlegen (z. B. `schiessbuch`)
-2. Oben "Uploading an existing file" → **alle Dateien aus diesem Ordner** per Drag & Drop ins Repo, Commit
-3. Repo → Settings → **Pages** → Source: "Deploy from a branch" → Branch: `main` / `(root)` → Save
-4. Nach ~1–2 Minuten: `https://DEINNAME.github.io/schiessbuch/` – das ist eure App-URL
+# Schießbuch Luftgewehr 10m – GitHub
 
 ## Was die Mitglieder machen (max. 2 Schritte, ohne GitHub-Account!)
 1. URL aufrufen (QR-Code scannen oder tippen)
