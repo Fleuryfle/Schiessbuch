@@ -17,6 +17,9 @@ Dank Netzwerk-erst-Cache bekommt **jedes Gerät die neue Version beim nächsten 
 - `.nojekyll` – verhindert Jekyll-Verarbeitung durch GitHub Pages
 ## Vorsicht
 „Browserdaten löschen" in Chrome (Cookies & Site Daten) → löscht IndexedDB + localStorage der Seite
+
 Deinstallation der installierten App auf Android → verwirft in der Regel auch die App-Daten
+
 Inkognito-Modus → alles ist nur flüchtig, beim Schließen weg
+
 Eine andere URL (z. B. lokals Speichern und öffnen, anderer Domain-Name) → andere Origin = komplett separate Daten
