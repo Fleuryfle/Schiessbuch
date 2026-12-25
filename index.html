@@ -929,17 +929,19 @@ async function renderBuch(){
   list.innerHTML = "";
   const groups = []; const byDay = {};
   entries.forEach(e => {
-    const k = e.datum || "(ohne Datum)";
+    const k = e.datum || "";
     if(!byDay[k]){ byDay[k] = []; groups.push(k); }
     byDay[k].push(e);
   });
+  /* FIX: Tages-Gruppen chronologisch sortieren (neuestes Datum oben), unabhängig von der Einbau-Reihenfolge */
+  groups.sort((a, b) => b.localeCompare(a));
   groups.forEach(k => {
     const day = byDay[k];
     const total = day.reduce((a,e) => a + (e.ringe || 0), 0);
     const n = day.reduce((a,e) => a + (e.schuesse || []).length, 0);
     const hd = document.createElement("div");
     hd.className = "day-header";
-    hd.innerHTML = `<span class="day-date">${fmtDate(k)}</span>
+    hd.innerHTML = `<span class="day-date">${fmtDate(k) || "(ohne Datum)"}</span>
       <span class="day-sum">${n} Schüsse · ${de(Math.round(total*10)/10)} Ringe${day.length > 1 ? " · " + day.length + " Einheiten" : ""}</span>`;
     list.appendChild(hd);
     day.forEach(e => {
@@ -1036,7 +1038,10 @@ function duellYearStats(y){
 async function renderStat(){
   const all = await dbAll();                                   /* neueste zuerst */
   const yearEntries = all.filter(e => entryYear(e) === statYear);
-  const asc = yearEntries.slice().reverse();                     /* älteste zuerst */
+  /* FIX: chronologisch nach DATUM verbinden (nachtragen alter Ergebnisse sonst wirft die Linie zurück);
+     bei gleichem Datum = Einbuildungsreihenfolge (ts) */
+  const asc = yearEntries.slice().sort((a, b) =>
+    String(a.datum || "").localeCompare(String(b.datum || "")) || (a.ts - b.ts));
   const has = yearEntries.length > 0;
 
   $("#year-label").textContent = statYear;
